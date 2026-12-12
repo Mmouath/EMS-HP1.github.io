@@ -6,7 +6,7 @@
 
   function getDefaults() {
     return (typeof EMS_CODES !== 'undefined' && Array.isArray(EMS_CODES))
-      ? EMS_CODES.map(x => ({ name: x.name || '', discordId: x.discordId || '', code: x.code || '' }))
+      ? EMS_CODES.map(x => ({ name: x.name || '', discordId: x.discordId || '', code: x.code || '', rank: x.rank || '' }))
       : [];
   }
 
@@ -21,7 +21,8 @@
     return {
       name: (r && r.name != null) ? String(r.name) : '',
       discordId: (r && r.discordId != null) ? String(r.discordId) : '',
-      code: (r && r.code != null) ? String(r.code) : ''
+      code: (r && r.code != null) ? String(r.code) : '',
+      rank: (r && r.rank != null) ? String(r.rank) : ''
     };
   }
 

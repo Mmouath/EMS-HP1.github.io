@@ -295,6 +295,10 @@
             <span class="tag" id="discordId">—</span>
           </div>
           <div class="discord-line" style="margin-top:-18px;">
+            <span>الرتبة:</span>
+            <span class="tag" id="personRank">—</span>
+          </div>
+          <div class="discord-line" style="margin-top:-18px;">
             <span>كود اللبس:</span>
             <span class="tag" id="outfitCode">—</span>
           </div>
@@ -425,14 +429,21 @@
       document.getElementById('avatar').textContent = (match.name || '?').trim().charAt(0);
       document.getElementById('personName').textContent = match.name;
       document.getElementById('discordId').textContent = match.discordId;
+      document.getElementById('personRank').textContent = match.rank || '—';
       document.getElementById('outfitCode').textContent = (window.EMSStore && EMSStore.loadSettings ? EMSStore.loadSettings().outfitCode : ((typeof EMS_SETTINGS!=='undefined'&&EMS_SETTINGS&&EMS_SETTINGS.outfitCode)||'EMS-001'));
       document.getElementById('codeValue').textContent = match.code;
       document.title = 'HP1 EMS | ' + match.name;
       foundState.style.display = 'block';
       notFoundState.style.display = 'none';
 
+      function formatCopyText(item) {
+        const code = (item && item.code) ? String(item.code).trim() : '';
+        const rank = (item && item.rank) ? String(item.rank).trim() : '';
+        return '⛑️ "' + code + '" | "' + rank + '" | هــيــئــة الــهــلال الأحــمــر الــســعــودي ⛑️';
+      }
+
       document.getElementById('copyBtn').addEventListener('click', function() {
-        copyText(match.code, this);
+        copyText(formatCopyText(match), this);
       });
     } else {
       foundState.style.display = 'none';

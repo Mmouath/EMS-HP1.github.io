@@ -128,7 +128,7 @@
       <div class="panel-head">
         <div>
           <h1>إدارة الأكواد</h1>
-          <p>عدّل الأسماء، Discord ID، والكود. كود اللبس رقم واحد يطبق على جميع الأسماء.</p>
+          <p>عدّل الأسماء، Discord ID، الرتبة، والكود. كود اللبس رقم واحد يطبق على جميع الأسماء.</p>
         </div>
         <div class="meta"><span id="count">0</span> سجل</div>
       </div>
@@ -154,6 +154,7 @@
               <th class="idx">#</th>
               <th>الاسم</th>
               <th>Discord ID</th>
+              <th>الرتبة</th>
               <th>الكود (Hilal)</th>
               <th style="width:100px; text-align:left;">حذف</th>
             </tr>
@@ -267,13 +268,14 @@
         if (!q) return true;
         return (x.r.name||'').toLowerCase().includes(q)
           || (x.r.discordId||'').toLowerCase().includes(q)
+          || (x.r.rank||'').toLowerCase().includes(q)
           || (x.r.code||'').toLowerCase().includes(q);
       });
 
       document.getElementById('count').textContent = String(rows.length);
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="empty">لا توجد سجلات.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">لا توجد سجلات.</td></tr>';
         return;
       }
 
@@ -285,6 +287,7 @@
             <td class="idx">${idx + 1}</td>
             <td><input class="cell-input" data-field="name" data-index="${i}" value="${escapeAttr(r.name)}" placeholder="الاسم" /></td>
             <td><input class="cell-input code" data-field="discordId" data-index="${i}" value="${escapeAttr(r.discordId)}" placeholder="discord id" /></td>
+            <td><input class="cell-input" data-field="rank" data-index="${i}" value="${escapeAttr(r.rank)}" placeholder="رتبة الطبيب" /></td>
             <td><input class="cell-input code" data-field="code" data-index="${i}" value="${escapeAttr(r.code)}" placeholder="Hilal - 00" /></td>
             <td class="row-actions"><button class="btn-icon" data-del="${i}" title="حذف" type="button">✕</button></td>
           </tr>
@@ -321,7 +324,7 @@
     });
 
     document.getElementById('addBtn').addEventListener('click', function() {
-      rows.unshift({ name: '', discordId: '', code: 'Hilal - ' });
+      rows.unshift({ name: '', discordId: '', rank: '', code: 'Hilal - ' });
       applyFilter();
       setStatus('تمت إضافة سجل جديد (لم يُحفظ بعد).', '');
       const first = document.querySelector('.cell-input[data-field="name"]');
@@ -337,6 +340,7 @@
       rows = rows.map(r => ({
         name: String(r.name||'').trim(),
         discordId: String(r.discordId||'').trim(),
+        rank: String(r.rank||'').trim(),
         code: String(r.code||'').trim()
       }));
       settings.outfitCode = String(document.getElementById('globalOutfit').value || '').trim() || 'EMS-001';

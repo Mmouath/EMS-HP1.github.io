@@ -526,6 +526,10 @@
               <span class="tag" id="resultDiscord">—</span>
             </div>
             <div class="result-discord" style="margin-top:-8px;">
+              <span>الرتبة:</span>
+              <span class="tag" id="resultRank">—</span>
+            </div>
+            <div class="result-discord" style="margin-top:-8px;">
               <span>كود اللبس:</span>
               <span class="tag" id="resultOutfit">—</span>
             </div>
@@ -627,9 +631,19 @@
       return match || null;
     }
 
+    function formatCopyText(item) {
+      const code = (item && item.code) ? String(item.code).trim() : '';
+      const rank = (item && item.rank) ? String(item.rank).trim() : '';
+      return '⛑️ "' + code + '" | "' + rank + '" | هــيــئــة الــهــلال الأحــمــر الــســعــودي ⛑️';
+    }
+
+    let currentResult = null;
+
     function showResult(item) {
+      currentResult = item;
       document.getElementById('resultName').textContent = item.name;
       document.getElementById('resultDiscord').textContent = item.discordId;
+      document.getElementById('resultRank').textContent = item.rank || '—';
       document.getElementById('resultCode').textContent = item.code;
       document.getElementById('resultOutfit').textContent = (window.EMSStore && EMSStore.loadSettings ? EMSStore.loadSettings().outfitCode : ((typeof EMS_SETTINGS!=='undefined'&&EMS_SETTINGS&&EMS_SETTINGS.outfitCode)||'EMS-001'));
       openPageLink.href = 'code.html?name=' + encodeURIComponent(item.name);
@@ -671,8 +685,8 @@
     });
 
     document.getElementById('copyResultBtn').addEventListener('click', function() {
-      const code = document.getElementById('resultCode').textContent;
-      if (code && code !== '—') copyText(code, this);
+      if (!currentResult) return;
+      copyText(formatCopyText(currentResult), this);
     });
 
     // If arrived with ?q= show the result inline (no redirect loop)
