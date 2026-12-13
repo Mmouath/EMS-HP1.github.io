@@ -139,7 +139,7 @@
             <label class="field-label" for="globalOutfit">كود اللبس (يطبق على الجميع)</label>
             <input id="globalOutfit" class="search" style="width:min(420px,100%);" type="text" placeholder="مثال: EMS-001" />
           </div>
-          <div class="note">ملاحظة: الحفظ محلي على المتصفح. لنشر التعديلات للجميع عدّل ملف <code style="color:#e0c063;">data.js</code> على الاستضافة.</div>
+          <div class="note">ملاحظة: بعد تعديل الرتبة/الاسم اضغط <b style="color:#e0c063;">حفظ التعديلات</b>. الحفظ محلي للمتصفح؛ لنشر التغييرات للجميع حدّث <code style="color:#e0c063;">data.js</code>.</div>
         </div>
         <div class="toolbar-left">
           <input id="filter" class="search" type="text" placeholder="تصفية سريع..." />
@@ -176,8 +176,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js"></script>
-  <script src="store.js"></script>
+  <script src="data.js?v=7"></script>
+  <script src="store.js?v=7"></script>
   <script>
     const ADMIN_SECRET = 'emshp1adminn';
     let rows = [];
@@ -261,6 +261,17 @@
       applyFilter();
     }
 
+    function syncRowsFromDOM() {
+      document.querySelectorAll('.cell-input').forEach(inp => {
+        const i = Number(inp.getAttribute('data-index'));
+        const field = inp.getAttribute('data-field');
+        if (!rows[i] || !field) return;
+        rows[i][field] = inp.value;
+      });
+      const g = document.getElementById('globalOutfit');
+      if (g) settings.outfitCode = g.value;
+    }
+
     function applyFilter() {
       const q = (document.getElementById('filter').value || '').trim().toLowerCase();
       const tbody = document.getElementById('tbody');
@@ -295,7 +306,10 @@
       }).join('');
     }
 
-    document.getElementById('filter').addEventListener('input', applyFilter);
+    document.getElementById('filter').addEventListener('input', function() {
+      syncRowsFromDOM();
+      applyFilter();
+    });
 
     document.getElementById('tbody').addEventListener('input', function(e) {
       const inp = e.target.closest('.cell-input');
@@ -315,6 +329,7 @@
     document.getElementById('tbody').addEventListener('click', function(e) {
       const btn = e.target.closest('[data-del]');
       if (!btn) return;
+      syncRowsFromDOM();
       const i = Number(btn.getAttribute('data-del'));
       if (!rows[i]) return;
       if (!confirm('حذف سجل "' + (rows[i].name || '') + '"؟')) return;
@@ -324,6 +339,7 @@
     });
 
     document.getElementById('addBtn').addEventListener('click', function() {
+      syncRowsFromDOM();
       rows.unshift({ name: '', discordId: '', rank: '', code: 'Hilal - ' });
       applyFilter();
       setStatus('تمت إضافة سجل جديد (لم يُحفظ بعد).', '');
@@ -332,11 +348,7 @@
     });
 
     document.getElementById('saveBtn').addEventListener('click', function() {
-      document.querySelectorAll('.cell-input').forEach(inp => {
-        const i = Number(inp.getAttribute('data-index'));
-        const field = inp.getAttribute('data-field');
-        if (rows[i]) rows[i][field] = inp.value;
-      });
+      syncRowsFromDOM();
       rows = rows.map(r => ({
         name: String(r.name||'').trim(),
         discordId: String(r.discordId||'').trim(),
@@ -362,11 +374,7 @@
     });
 
     document.getElementById('exportBtn').addEventListener('click', function() {
-      document.querySelectorAll('.cell-input').forEach(inp => {
-        const i = Number(inp.getAttribute('data-index'));
-        const field = inp.getAttribute('data-field');
-        if (rows[i]) rows[i][field] = inp.value;
-      });
+      syncRowsFromDOM();
       settings.outfitCode = String(document.getElementById('globalOutfit').value || '').trim() || 'EMS-001';
       const payload = JSON.stringify({ settings, codes: rows }, null, 2);
       navigator.clipboard?.writeText(payload).then(() => {

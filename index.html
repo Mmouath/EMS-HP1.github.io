@@ -340,6 +340,60 @@
       backdrop-filter: blur(8px);
     }
     .not-found.visible { display: block; animation: rise .3s ease; }
+
+    /* اختيار الشخص عند تشابه الأسماء */
+    .choice-section {
+      display: none;
+      max-width: 720px;
+      margin: 24px auto 0;
+    }
+    .choice-section.visible { display: block; animation: rise .3s ease; }
+    .choice-head {
+      color: #cfc6b2;
+      font-size: 0.92rem;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .choice-list { display: grid; gap: 8px; }
+    .choice-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(212,175,55,0.16);
+      background: rgba(255,255,255,0.03);
+      color: inherit;
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .choice-item:hover, .choice-item:focus-visible {
+      border-color: rgba(212,175,55,0.45);
+      background: rgba(212,175,55,0.06);
+      outline: none;
+    }
+    .choice-main { display: block; flex: 1; min-width: 0; }
+    .choice-name { display: block; font-weight: 800; font-size: 0.98rem; color: #f7f3ea; }
+    .choice-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.76rem;
+      color: #8f887b;
+      direction: ltr;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .choice-code {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #e6c96a;
+      white-space: nowrap;
+    }
     @keyframes rise {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -511,6 +565,11 @@
 
         <div id="notFound" class="not-found">لم يتم العثور على اسم مطابق. تأكد من كتابة الاسم بشكل صحيح.</div>
 
+        <section id="choiceSection" class="choice-section" aria-live="polite">
+          <div class="choice-head">هذا الاسم يطابق أكثر من شخص — اختر الشخص المناسب:</div>
+          <div id="choiceList" class="choice-list"></div>
+        </section>
+
         <section id="resultSection" class="result-section" aria-live="polite">
           <div class="result-card">
             <div class="result-badge">
@@ -562,20 +621,13 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js"></script>
-  <script src="store.js"></script>
+  <script src="data.js?v=7"></script>
+  <script src="store.js?v=7"></script>
   <script>
     function normalize(str) {
-      return (str || '')
-        .toString()
-        .trim()
-        .toLowerCase()
-        .replace(/[أإآٱ]/g, 'ا')
-        .replace(/ة/g, 'ه')
-        .replace(/ى/g, 'ي')
-        .replace(/ؤ/g, 'و')
-        .replace(/ئ/g, 'ي')
-        .replace(/\s+/g, ' ');
+      return (window.EMSMatch && EMSMatch.normalize)
+        ? EMSMatch.normalize(str)
+        : String(str || '').toString().trim().toLowerCase();
     }
 
     function showToast(msg) {
@@ -616,25 +668,35 @@
     const mainSearchBtn = document.getElementById('mainSearchBtn');
     const resultSection = document.getElementById('resultSection');
     const notFound = document.getElementById('notFound');
+    const choiceSection = document.getElementById('choiceSection');
+    const choiceList = document.getElementById('choiceList');
     const openPageLink = document.getElementById('openPageLink');
 
     function findMatch(query) {
+      if (window.EMSMatch && EMSMatch.find) return EMSMatch.find(query, data);
       const q = normalize(query);
       if (!q) return null;
-      let match = data.find(item => normalize(item.name) === q);
-      if (match) return match;
-      match = data.find(item => normalize(item.name).startsWith(q));
-      if (match) return match;
-      match = data.find(item => normalize(item.name).includes(q));
-      if (match) return match;
-      match = data.find(item => normalize(item.discordId).includes(q));
-      return match || null;
+      return data.find(item => normalize(item.name).indexOf(q) !== -1) || null;
+    }
+
+    // رابط صفحة الكود مع كود الشخص لضمان اختياره بدقة عند تشابه الأسماء
+    function codePageUrl(item) {
+      const params = new URLSearchParams();
+      params.set('name', item.name || '');
+      if (item.code) params.set('code', String(item.code).trim());
+      return 'code.html?' + params.toString();
+    }
+
+    function hidePanels() {
+      resultSection.classList.remove('visible');
+      notFound.classList.remove('visible');
+      choiceSection.classList.remove('visible');
     }
 
     function formatCopyText(item) {
       const code = (item && item.code) ? String(item.code).trim() : '';
       const rank = (item && item.rank) ? String(item.rank).trim() : '';
-      return '⛑️ "' + code + '" | "' + rank + '" | هــيــئــة الــهــلال الأحــمــر الــســعــودي ⛑️';
+      return '⛑️ ' + code + ' | ' + rank + ' | هــيــئــة الــهــلال الأحــمــر الــســعــودي ⛑️';
     }
 
     let currentResult = null;
@@ -646,21 +708,61 @@
       document.getElementById('resultRank').textContent = item.rank || '—';
       document.getElementById('resultCode').textContent = item.code;
       document.getElementById('resultOutfit').textContent = (window.EMSStore && EMSStore.loadSettings ? EMSStore.loadSettings().outfitCode : ((typeof EMS_SETTINGS!=='undefined'&&EMS_SETTINGS&&EMS_SETTINGS.outfitCode)||'EMS-001'));
-      openPageLink.href = 'code.html?name=' + encodeURIComponent(item.name);
+      openPageLink.href = codePageUrl(item);
       resultSection.classList.add('visible');
       notFound.classList.remove('visible');
+      choiceSection.classList.remove('visible');
     }
 
     function showNotFound() {
-      resultSection.classList.remove('visible');
+      hidePanels();
       notFound.classList.add('visible');
+    }
+
+    // عرض قائمة الاختيار عند وجود أكثر من شخص بنفس الدرجة
+    function showChoices(items) {
+      choiceList.innerHTML = '';
+      items.forEach(function (item) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-item';
+
+        const main = document.createElement('span');
+        main.className = 'choice-main';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'choice-name';
+        nameEl.textContent = item.name || '—';
+
+        const subEl = document.createElement('span');
+        subEl.className = 'choice-sub';
+        subEl.textContent = item.discordId || '';
+
+        main.appendChild(nameEl);
+        main.appendChild(subEl);
+
+        const codeEl = document.createElement('span');
+        codeEl.className = 'choice-code';
+        codeEl.textContent = item.code || '';
+
+        btn.appendChild(main);
+        btn.appendChild(codeEl);
+        btn.addEventListener('click', function () {
+          window.location.href = codePageUrl(item);
+        });
+
+        choiceList.appendChild(btn);
+      });
+
+      resultSection.classList.remove('visible');
+      notFound.classList.remove('visible');
+      choiceSection.classList.add('visible');
     }
 
     function handleSearch() {
       const q = mainSearch.value.trim();
       if (!q) {
-        resultSection.classList.remove('visible');
-        notFound.classList.remove('visible');
+        hidePanels();
         mainSearch.focus();
         return;
       }
@@ -670,12 +772,23 @@
         window.location.href = 'admin.html';
         return;
       }
-      const match = findMatch(q);
-      if (match) {
-        // Go to the dedicated code page
-        window.location.href = 'code.html?name=' + encodeURIComponent(match.name);
-      } else {
+
+      const results = (window.EMSMatch && EMSMatch.search)
+        ? EMSMatch.search(q, data, 12)
+        : (findMatch(q) ? [{ item: findMatch(q), score: 100 }] : []);
+
+      if (!results.length) {
         showNotFound();
+        return;
+      }
+
+      const topScore = results[0].score;
+      const top = results.filter(r => r.score === topScore).map(r => r.item);
+
+      if (top.length === 1) {
+        window.location.href = codePageUrl(top[0]);
+      } else {
+        showChoices(top);
       }
     }
 
