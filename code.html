@@ -73,7 +73,11 @@
     .emblem-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-text .name {
       font-size: 1.4rem; font-weight: 900; letter-spacing: 1px; line-height: 1.1;
-      background: linear-gradient(135deg, #f9e7a8 0%, #d4af37 40%, #b8891f 100%);
+      background-image:
+        linear-gradient(100deg, rgba(255,255,255,0) 44%, rgba(255,252,240,0.85) 50%, rgba(255,255,255,0) 56%),
+        linear-gradient(135deg, #f9e7a8 0%, #d4af37 40%, #b8891f 100%);
+      background-size: 200% 100%, 100% 100%;
+      background-position: -100% 50%, 0 0; background-repeat: no-repeat;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       filter: drop-shadow(0 0 4px rgba(243,217,122,0.262)) drop-shadow(0 0 12px rgba(212,175,55,0.175)) drop-shadow(0 0 27px rgba(212,175,55,0.087));
     }
@@ -92,15 +96,29 @@
 
     .card {
       width: min(640px, 100%);
-      background: rgba(19,17,14,0.72);
+      background: linear-gradient(160deg, rgba(30,26,19,0.26), rgba(14,12,9,0.18));
       border: 1px solid rgba(212,175,55,0.22);
-      border-radius: 22px;
+      border-top-color: rgba(255,255,255,0.22);
+      border-radius: 24px;
       padding: 46px 34px 40px;
-      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      box-shadow:
+        0 24px 70px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.14),
+        inset 0 -1px 0 rgba(0,0,0,0.22);
       text-align: center;
-      animation: rise .5s ease;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      /* تأثير الأكريليك: شفافية + ضبابية لما خلف البطاقة */
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      animation: acrylicIn .7s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    @keyframes acrylicIn {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: none; }
+    }
+    /* بديل لمن لا يدعم backdrop-filter */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .card { background: linear-gradient(160deg, rgba(24,21,16,0.9), rgba(14,12,9,0.88)); }
+      .toast { background: #1f1b16; }
     }
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -108,8 +126,13 @@
       margin: 0 0 10px;
       font-size: clamp(1.7rem, 4.5vw, 2.4rem);
       font-weight: 900;
-      color: #fbf6e8;
       line-height: 1.25;
+      background-image:
+        linear-gradient(100deg, rgba(212,175,55,0) 44%, rgba(244,214,124,0.92) 50%, rgba(212,175,55,0) 56%),
+        linear-gradient(180deg, #fdf8ea 0%, #eaddb5 100%);
+      background-size: 200% 100%, 100% 100%;
+      background-position: -100% 50%, 0 0; background-repeat: no-repeat;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .discord-line {
       display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
@@ -118,7 +141,7 @@
     .discord-line .tag {
       font-family: ui-monospace, "SF Mono", Consolas, monospace;
       direction: ltr; unicode-bidi: embed;
-      color: #8f887b; font-size: 0.82rem;
+      color: #c9c2b4; font-size: 0.82rem;
     }
 
     .meta {
@@ -126,7 +149,7 @@
       gap: 8px 16px; flex-wrap: wrap;
       font-size: 0.92rem;
     }
-    .meta .key { color: #7f786c; }
+    .meta .key { color: #b8b1a3; }
     .meta .val { color: #e6c96a; font-weight: 700; }
     .meta .sep { color: rgba(212,175,55,0.35); }
 
@@ -137,14 +160,18 @@
     }
 
     .code-label {
-      color: #8f887b; font-size: 0.82rem; font-weight: 600;
+      color: #b8b1a3; font-size: 0.82rem; font-weight: 600;
       letter-spacing: 0.4px; margin-bottom: 8px;
     }
     .code-value {
       font-size: clamp(2.6rem, 7vw, 4rem);
       font-weight: 900;
       line-height: 1.2;
-      background: linear-gradient(180deg, #f6e2a0 0%, #d4af37 70%);
+      background-image:
+        linear-gradient(100deg, rgba(255,255,255,0) 44%, rgba(255,252,240,0.95) 50%, rgba(255,255,255,0) 56%),
+        linear-gradient(180deg, #f6e2a0 0%, #d4af37 70%);
+      background-size: 200% 100%, 100% 100%;
+      background-position: -100% 50%, 0 0; background-repeat: no-repeat;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       letter-spacing: 1px;
     }
@@ -192,12 +219,27 @@
 
     .toast {
       position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: #1f1b16; color: #f3e7b8; padding: 14px 24px; border-radius: 14px;
-      border: 1px solid rgba(212,175,55,0.35); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      background: linear-gradient(160deg, rgba(40,34,24,0.72), rgba(20,17,13,0.66));
+      color: #f3e7b8; padding: 14px 24px; border-radius: 14px;
+      border: 1px solid rgba(212,175,55,0.30); border-top-color: rgba(255,255,255,0.20);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
       font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.95rem;
       z-index: 1000; opacity: 0; pointer-events: none; transition: all .25s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* شعاع ضوء يمر على العناوين والكود — عند المرور بالمؤشر فقط */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes lightSweep {
+        0% { background-position: -100% 50%, 0 0; }
+        100% { background-position: 200% 50%, 0 0; }
+      }
+      .brand:hover .name,
+      .brand-text .name:hover { animation: lightSweep 2.6s cubic-bezier(.33,0,.2,1); }
+      .person-name:hover { animation: lightSweep 2.15s cubic-bezier(.33,0,.2,1); }
+      .code-value:hover { animation: lightSweep 2.05s cubic-bezier(.33,0,.2,1); }
+    }
 
     @media (max-width: 640px) {
       .page { width: min(980px, calc(100% - 32px)); padding-top: 18px; }
@@ -288,8 +330,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=7"></script>
-  <script src="store.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="store.js?v=8"></script>
   <script>
     function normalize(str) {
       return (window.EMSMatch && EMSMatch.normalize)

@@ -173,7 +173,12 @@
       font-weight: 900;
       letter-spacing: 1px;
       line-height: 1.1;
-      background: linear-gradient(135deg, #f9e7a8 0%, #d4af37 40%, #b8891f 100%);
+      background-image:
+        linear-gradient(100deg, rgba(255,255,255,0) 44%, rgba(255,252,240,0.85) 50%, rgba(255,255,255,0) 56%),
+        linear-gradient(135deg, #f9e7a8 0%, #d4af37 40%, #b8891f 100%);
+      background-size: 200% 100%, 100% 100%;
+      background-position: -100% 50%, 0 0;
+      background-repeat: no-repeat;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -233,7 +238,12 @@
       text-shadow: 0 0 12px rgba(212,175,55,0.18);
     }
     .hero h1 .gold {
-      background: linear-gradient(135deg, #fff0a8 0%, #f3d77a 25%, #d4af37 50%, #f0d46a 75%, #c28a1a 100%);
+      background-image:
+        linear-gradient(100deg, rgba(255,255,255,0) 44%, rgba(255,252,240,0.80) 50%, rgba(255,255,255,0) 56%),
+        linear-gradient(135deg, #fff0a8 0%, #f3d77a 25%, #d4af37 50%, #f0d46a 75%, #c28a1a 100%);
+      background-size: 200% 100%, 100% 100%;
+      background-position: -100% 50%, 0 0;
+      background-repeat: no-repeat;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -253,16 +263,17 @@
       margin: 38px auto 0;
     }
     .search-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
-      border: 1px solid rgba(212,175,55,0.32);
+      background: linear-gradient(160deg, rgba(30,26,19,0.30), rgba(14,12,9,0.20));
+      border: 1px solid rgba(212,175,55,0.22);
+      border-top-color: rgba(255,255,255,0.22);
       border-radius: 22px;
       padding: 10px;
       display: flex;
       gap: 10px;
       align-items: stretch;
-      box-shadow: 0 16px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,175,55,0.06), inset 0 1px 0 rgba(255,255,255,0.08);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(0,0,0,0.20);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
     }
     .search-input-wrap {
       flex: 1;
@@ -291,11 +302,32 @@
       outline: none;
       transition: border-color .2s, background .2s, box-shadow .2s;
     }
-    .search-input::placeholder { color: #7f786c; }
+    .search-input::placeholder { color: #a29a8a; }
     .search-input:focus {
       border-color: rgba(212,175,55,0.55);
       background: rgba(0,0,0,0.38);
       box-shadow: 0 0 0 4px rgba(212,175,55,0.08);
+    }
+
+    /* وميض كتابة خفيف عند إدخال الأحرف */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes typeFade {
+        0% { color: rgba(247,243,234,0.30); text-shadow: 0 0 14px rgba(212,175,55,0.40); }
+        55% { color: rgba(247,243,234,0.88); }
+        100% { color: #f7f3ea; text-shadow: 0 0 0 rgba(212,175,55,0); }
+      }
+      input.type-fade { animation: typeFade .2s cubic-bezier(.2,.7,.2,1); }
+
+      /* شعاع ضوء يمر على العناوين والأكواد — عند المرور بالمؤشر فقط */
+      @keyframes lightSweep {
+        0% { background-position: -100% 50%, 0 0; }
+        100% { background-position: 200% 50%, 0 0; }
+      }
+      .brand:hover .name,
+      .brand-text .name:hover { animation: lightSweep 2.6s cubic-bezier(.33,0,.2,1); }
+      .hero h1:hover .gold { animation: lightSweep 2.15s cubic-bezier(.33,0,.2,1); }
+      .result-title:hover { animation: lightSweep 2.05s cubic-bezier(.33,0,.2,1); }
+      .code-value:hover { animation: lightSweep 1.9s cubic-bezier(.33,0,.2,1); }
     }
     .btn-gold {
       height: 60px;
@@ -332,12 +364,15 @@
       margin: 22px auto 0;
       padding: 18px 22px;
       border-radius: 14px;
-      background: rgba(217,106,106,0.07);
-      border: 1px solid rgba(217,106,106,0.25);
-      color: #f0b4b4;
+      background: linear-gradient(160deg, rgba(217,106,106,0.14), rgba(120,40,40,0.10));
+      border: 1px solid rgba(217,106,106,0.32);
+      border-top-color: rgba(255,255,255,0.16);
+      color: #f6c6c6;
       font-weight: 700;
       text-align: center;
-      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
     }
     .not-found.visible { display: block; animation: rise .3s ease; }
 
@@ -361,18 +396,23 @@
       gap: 14px;
       width: 100%;
       padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(212,175,55,0.16);
-      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      border: 1px solid rgba(212,175,55,0.20);
+      border-top-color: rgba(255,255,255,0.18);
+      background: linear-gradient(160deg, rgba(30,26,19,0.34), rgba(14,12,9,0.24));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 10px 26px rgba(0,0,0,0.22);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
       color: inherit;
       font-family: inherit;
       text-align: right;
       cursor: pointer;
-      transition: border-color .15s, background .15s;
+      transition: border-color .15s, background .15s, transform .15s;
     }
     .choice-item:hover, .choice-item:focus-visible {
-      border-color: rgba(212,175,55,0.45);
-      background: rgba(212,175,55,0.06);
+      border-color: rgba(212,175,55,0.50);
+      background: linear-gradient(160deg, rgba(212,175,55,0.14), rgba(30,26,19,0.26));
+      transform: translateY(-1px);
       outline: none;
     }
     .choice-main { display: block; flex: 1; min-width: 0; }
@@ -381,7 +421,7 @@
       display: block;
       margin-top: 3px;
       font-size: 0.76rem;
-      color: #8f887b;
+      color: #b3ab9c;
       direction: ltr;
       text-align: right;
       overflow: hidden;
@@ -407,12 +447,14 @@
     }
     .result-section.visible { display: block; animation: rise .4s ease; }
     .result-card {
-      background: linear-gradient(160deg, rgba(26,23,18,0.92) 0%, rgba(18,16,13,0.92) 100%);
-      border: 1px solid rgba(212,175,55,0.4);
+      background: linear-gradient(160deg, rgba(30,26,19,0.34), rgba(14,12,9,0.24));
+      border: 1px solid rgba(212,175,55,0.28);
+      border-top-color: rgba(255,255,255,0.20);
       border-radius: 22px;
       padding: 28px 28px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 80px rgba(212,175,55,0.05);
-      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(0,0,0,0.20);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
       text-align: right;
     }
     .result-badge {
@@ -428,18 +470,29 @@
       font-weight: 800;
       margin-bottom: 14px;
     }
-    .result-title { font-size: 1.4rem; font-weight: 900; margin: 0 0 6px; color: #fbf6e8; text-shadow: 0 0 14px rgba(212,175,55,0.18); }
+    .result-title {
+      font-size: 1.4rem; font-weight: 900; margin: 0 0 6px;
+      background-image:
+        linear-gradient(100deg, rgba(212,175,55,0) 44%, rgba(244,214,124,0.92) 50%, rgba(212,175,55,0) 56%),
+        linear-gradient(180deg, #fbf6e8, #e9dcb4);
+      background-size: 200% 100%, 100% 100%;
+      background-position: -100% 50%, 0 0;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 12px rgba(212,175,55,0.18));
+    }
     .result-discord { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .result-discord .tag {
+  .result-discord .tag {
       color: #cfc7b8; font-family: ui-monospace, "SF Mono", Consolas, monospace;
       font-size: 0.88rem; direction: ltr; unicode-bidi: embed;
       background: rgba(255,255,255,0.05); padding: 2px 10px; border-radius: 8px;
     }
     .code-panel {
-      background: rgba(0,0,0,0.32);
-      border: 1px solid rgba(212,175,55,0.35);
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(212,175,55,0.28);
       border-radius: 16px;
       padding: 20px 22px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -450,10 +503,16 @@
     .code-value {
       font-size: clamp(1.7rem, 4vw, 2.5rem);
       font-weight: 900;
-      color: #f6e7a6;
       letter-spacing: 1px;
       line-height: 1.2;
-      text-shadow: 0 0 16px rgba(212,175,55,0.28);
+      background-image:
+        linear-gradient(100deg, rgba(255,255,255,0) 44%, rgba(255,252,240,0.95) 50%, rgba(255,255,255,0) 56%),
+        linear-gradient(180deg, #fdf0bd, #e8c95f);
+      background-size: 200% 100%, 100% 100%;
+      background-position: -100% 50%, 0 0;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(0 0 16px rgba(212,175,55,0.30));
     }
     .copy-btn {
       min-width: 160px; height: 52px; padding: 0 24px;
@@ -481,12 +540,15 @@
       bottom: 28px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #1f1b16;
+      background: linear-gradient(160deg, rgba(40,34,24,0.72), rgba(20,17,13,0.66));
       color: #f3e7b8;
       padding: 14px 24px;
       border-radius: 14px;
-      border: 1px solid rgba(212,175,55,0.35);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid rgba(212,175,55,0.30);
+      border-top-color: rgba(255,255,255,0.20);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
       font-size: 0.95rem;
@@ -496,6 +558,13 @@
       transition: all .25s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* بديل لمن لا يدعم backdrop-filter */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .search-card, .choice-item, .result-card { background: linear-gradient(160deg, rgba(24,21,16,0.92), rgba(14,12,9,0.90)); }
+      .not-found { background: rgba(74,32,32,0.92); }
+      .toast { background: #1f1b16; }
+    }
 
     @media (max-width: 700px) {
       .search-card { flex-direction: column; }
@@ -621,8 +690,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=7"></script>
-  <script src="store.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="store.js?v=8"></script>
   <script>
     function normalize(str) {
       return (window.EMSMatch && EMSMatch.normalize)

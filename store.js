@@ -202,4 +202,15 @@
       } catch (e) {}
     }
   };
+
+  // وميض خفيف للأحرف أثناء الكتابة في أي حقل إدخال بالموقع
+  document.addEventListener('input', function (event) {
+    const el = event.target;
+    if (!el || el.tagName !== 'INPUT') return;
+    const type = (el.getAttribute('type') || 'text').toLowerCase();
+    if (type !== 'text' && type !== 'search' && type !== 'password' && type !== 'tel' && type !== 'email') return;
+    el.classList.remove('type-fade');
+    void el.offsetWidth; // إعادة تشغيل الأنيميشن مع كل حرف
+    el.classList.add('type-fade');
+  });
 })();
