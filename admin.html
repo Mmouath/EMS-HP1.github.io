@@ -212,8 +212,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=8"></script>
-  <script src="store.js?v=8"></script>
+  <script src="data.js?v=9"></script>
+  <script src="store.js?v=9"></script>
   <script>
     const ADMIN_SECRET = 'emshp1adminn';
     let rows = [];
@@ -391,7 +391,7 @@
         rank: String(r.rank||'').trim(),
         code: String(r.code||'').trim()
       }));
-      settings.outfitCode = String(document.getElementById('globalOutfit').value || '').trim() || 'EMS-001';
+      settings.outfitCode = String(document.getElementById('globalOutfit').value || '').trim() || (EMS_SETTINGS.outfitCode || 'EMS-001');
       EMSStore.save(rows);
       if (EMSStore.saveSettings) EMSStore.saveSettings(settings);
       setStatus('تم الحفظ بنجاح.', 'ok');
@@ -411,7 +411,7 @@
 
     document.getElementById('exportBtn').addEventListener('click', function() {
       syncRowsFromDOM();
-      settings.outfitCode = String(document.getElementById('globalOutfit').value || '').trim() || 'EMS-001';
+      settings.outfitCode = String(document.getElementById('globalOutfit').value || '').trim() || (EMS_SETTINGS.outfitCode || 'EMS-001');
       const payload = JSON.stringify({ settings, codes: rows }, null, 2);
       navigator.clipboard?.writeText(payload).then(() => {
         showToast('تم نسخ JSON');

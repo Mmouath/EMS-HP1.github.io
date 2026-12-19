@@ -1,7 +1,10 @@
 // Simple localStorage-backed store for EMS codes
 (function () {
-  const STORAGE_KEY = 'hp1_ems_codes_v2';
-  const SETTINGS_KEY = 'hp1_ems_settings_v1';
+  // نسخة جديدة من التخزين: تُخزّن بصمة محتوى data.js مع البيانات،
+  // وأي تغيير في data.js يجعل المتصفح يعتمد الملف الافتراضي تلقائياً.
+  const STORAGE_KEY = 'hp1_ems_codes_v3';
+  const SETTINGS_KEY = 'hp1_ems_settings_v2';
+  const LEGACY_KEYS = ['hp1_ems_codes_v2', 'hp1_ems_settings_v1'];
   const ADMIN_KEY = 'hp1_ems_admin_v1';
 
   function getDefaults() {
@@ -15,6 +18,29 @@
     return {
       outfitCode: (d.outfitCode != null && String(d.outfitCode).trim() !== '') ? String(d.outfitCode) : 'EMS-001'
     };
+  }
+
+  // بصمة تتغير تلقائياً عند أي تعديل في data.js (أسماء/أكواد/رتب/كود اللبس)
+  function dataSignature() {
+    const parts = [getDefaultSettings().outfitCode];
+    const defaults = getDefaults();
+    for (let i = 0; i < defaults.length; i++) {
+      const r = defaults[i];
+      parts.push(r.name, r.discordId, r.code, r.rank);
+    }
+    const str = parts.join('\u0001');
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return String(h >>> 0);
+  }
+
+  function dropLegacy() {
+    for (let i = 0; i < LEGACY_KEYS.length; i++) {
+      try { localStorage.removeItem(LEGACY_KEYS[i]); } catch (e) {}
+    }
   }
 
   function normalizeRecord(r) {
@@ -154,42 +180,55 @@
 
   window.EMSStore = {
     load() {
+      const defaults = getDefaults();
+      const sig = dataSignature();
+      dropLegacy();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaults();
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          const defaults = getDefaults();
-          return parsed.map(r => backfillRank(r, defaults));
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && saved.sig === sig && Array.isArray(saved.list)) {
+            return saved.list.map(r => backfillRank(r, defaults));
+          }
         }
       } catch (e) {}
-      return getDefaults();
+      // البصمة مختلفة: بيانات localStorage قديمة → اعتماد data.js الجديد
+      return defaults;
     },
     save(list) {
       const clean = Array.isArray(list) ? list.map(normalizeRecord) : [];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ sig: dataSignature(), list: clean }));
+      } catch (e) {}
       return clean;
     },
     reset() {
-      localStorage.removeItem(STORAGE_KEY);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      dropLegacy();
       return getDefaults();
     },
     loadSettings() {
+      const sig = dataSignature();
+      dropLegacy();
       try {
         const raw = localStorage.getItem(SETTINGS_KEY);
-        if (!raw) return getDefaultSettings();
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') return normalizeSettings(parsed);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && saved.sig === sig && saved.settings) return normalizeSettings(saved.settings);
+        }
       } catch (e) {}
       return getDefaultSettings();
     },
     saveSettings(settings) {
       const clean = normalizeSettings(settings);
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(clean));
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ sig: dataSignature(), settings: clean }));
+      } catch (e) {}
       return clean;
     },
     resetSettings() {
-      localStorage.removeItem(SETTINGS_KEY);
+      try { localStorage.removeItem(SETTINGS_KEY); } catch (e) {}
+      dropLegacy();
       return getDefaultSettings();
     },
     isAdminAuthed() {
