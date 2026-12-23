@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HP1 EMS | لوحة الإدارة</title>
+  <title>HP1 EMS | لوحة إدارة الأكواد</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#0a0908; --gold:#d4af37; --gold-2:#f3d77a; --gold-line:rgba(212,175,55,0.28); --text:#f7f3ea; --muted:#b8b1a3; --danger:#d96a6a; }
+    :root { --bg:#0a0908; --gold:#d4af37; --gold-2:#f3d77a; --gold-line:rgba(212,175,55,0.28); --text:#f7f3ea; --muted:#b8b1a3; --danger:#d96a6a; --ok:#8ee2b2; }
     * { box-sizing: border-box; }
     body { margin:0; font-family:'Cairo',system-ui,-apple-system,sans-serif; background:#080706; color:var(--text); min-height:100vh; overflow-x:hidden; }
     .bg-base { position:fixed; inset:0; z-index:0; background: radial-gradient(ellipse 1200px 700px at 50% 120%, rgba(70,45,8,0.35), transparent 70%), linear-gradient(180deg,#090807 0%,#0d0b09 50%,#080706 100%); }
@@ -23,8 +23,8 @@
     .bg-vignette { position:fixed; inset:0; z-index:0; pointer-events:none; background: radial-gradient(ellipse 70% 60% at 50% 40%, transparent 0%, rgba(0,0,0,0.45) 100%); }
     .bg-grid { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.025; background-image: linear-gradient(rgba(212,175,55,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.7) 1px, transparent 1px); background-size: 56px 56px; }
 
-    .page { position:relative; z-index:1; width:min(1280px, calc(100% - 48px)); margin:0 auto; padding:28px 0 50px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:24px; }
+    .page { position:relative; z-index:1; width:min(1400px, calc(100% - 48px)); margin:0 auto; padding:24px 0 50px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:20px; }
     .brand { display:flex; align-items:center; gap:16px; text-decoration:none; }
     .emblem { width:62px; height:62px; border-radius:50%; background:rgba(0,0,0,0.25); border:1px solid var(--gold-line); display:grid; place-items:center; box-shadow:0 0 0 4px rgba(212,175,55,0.06), 0 10px 30px rgba(0,0,0,0.4); flex-shrink:0; overflow:hidden; }
     .emblem-img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -37,60 +37,134 @@
       filter: drop-shadow(0 0 6px rgba(212,175,55,0.25)); }
     .brand-text .sub { color:#cfc6b2; font-size:0.85rem; margin-top:4px; font-weight:600; }
     .header-actions { display:flex; gap:10px; flex-wrap:wrap; }
-    .btn { height:44px; padding:0 18px; border-radius:12px; border:1px solid rgba(212,175,55,0.28); background:rgba(212,175,55,0.06); color:#e8cc6a; font-family:inherit; font-size:0.9rem; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all .2s; }
+    .btn { height:44px; padding:0 18px; border-radius:12px; border:1px solid rgba(212,175,55,0.28); background:rgba(212,175,55,0.06); color:#e8cc6a; font-family:inherit; font-size:0.9rem; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:all .2s; white-space:nowrap; }
     .btn:hover { background:rgba(212,175,55,0.12); border-color:rgba(212,175,55,0.5); }
     .btn-primary { border:none; background:linear-gradient(135deg, #f3d97a 0%, #d4af37 35%, #b8861b 100%); color:#1a1406; box-shadow:0 8px 24px rgba(212,175,55,0.2); }
     .btn-primary:hover { filter:brightness(1.04); transform:translateY(-1px); }
     .btn-danger { border-color:rgba(217,106,106,0.35); color:#f0b4b4; background:rgba(217,106,106,0.06); }
-    .btn-danger:hover { background:rgba(217,106,106,0.12); }
+    .btn-danger:hover { background:rgba(217,106,106,0.14); }
+    .btn-sm { height:36px; padding:0 12px; font-size:0.82rem; border-radius:9px; }
 
     .panel { background:linear-gradient(160deg, rgba(30,26,19,0.40), rgba(14,12,9,0.30)); border:1px solid rgba(212,175,55,0.22); border-top-color:rgba(255,255,255,0.18); border-radius:22px; box-shadow:0 24px 70px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(0,0,0,0.20); backdrop-filter:blur(10px) saturate(140%); -webkit-backdrop-filter:blur(10px) saturate(140%); overflow:hidden; }
     .panel-head { padding:22px 24px; border-bottom:1px solid rgba(212,175,55,0.14); display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; background:rgba(212,175,55,0.03); }
-    .panel-head h1 {
-      margin:0; font-size:1.6rem; font-weight:900;
+    .panel-head h1 { margin:0; font-size:1.6rem; font-weight:900; width:fit-content;
       background-image:
         linear-gradient(100deg, rgba(212,175,55,0) 44%, rgba(244,214,124,0.92) 50%, rgba(212,175,55,0) 56%),
         linear-gradient(180deg,#f6f0e0 0%,#e6d7a8 100%);
       background-size:200% 100%, 100% 100%; background-position:-100% 50%, 0 0; background-repeat:no-repeat;
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-      width:fit-content;
-    }
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
     .panel-head p { margin:6px 0 0; color:var(--muted); font-size:0.92rem; }
-    .meta { color:#e0c063; font-size:0.9rem; font-weight:700; background:rgba(212,175,55,0.07); padding:10px 14px; border-radius:10px; border:1px solid rgba(212,175,55,0.14); }
+    .meta { color:#e0c063; font-size:0.9rem; font-weight:700; background:rgba(212,175,55,0.07); padding:10px 14px; border-radius:10px; border:1px solid rgba(212,175,55,0.14); white-space:nowrap; }
 
-    .toolbar { padding:16px 24px; border-bottom:1px solid rgba(212,175,55,0.12); }
-    .toolbar-row { display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; justify-content:space-between; }
-    .toolbar-left { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
-    .field-label { display:block; color:#e0c063; font-size:0.86rem; font-weight:800; margin-bottom:8px; }
-    .search { width:min(340px, 100%); height:44px; border-radius:10px; border:1px solid rgba(212,175,55,0.2); background:rgba(0,0,0,0.25); color:var(--text); font-family:inherit; font-size:0.92rem; padding:0 14px; outline:none; }
-    .search:focus { border-color:rgba(212,175,55,0.5); box-shadow:0 0 0 4px rgba(212,175,55,0.06); }
-    .note { color:#b8b1a3; font-size:0.82rem; }
+    /* ---------- القائمة الجانبية ---------- */
+    .shell { display:grid; grid-template-columns:264px minmax(0,1fr); gap:18px; align-items:start; }
+    .sidebar { position:sticky; top:20px; padding:20px 16px; display:flex; flex-direction:column; gap:16px; }
+    .side-brand { display:flex; align-items:center; gap:12px; padding:4px 6px 14px; border-bottom:1px solid rgba(212,175,55,0.14); }
+    .side-logo { width:44px; height:44px; border-radius:50%; overflow:hidden; border:1px solid var(--gold-line); box-shadow:0 0 0 3px rgba(212,175,55,0.06); flex-shrink:0; }
+    .side-logo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .side-brand .t { font-weight:900; font-size:1.02rem; color:#f6e3a6; line-height:1.2; }
+    .side-brand .s { font-size:0.76rem; color:var(--muted); margin-top:3px; }
+    .local-badge { display:inline-block; margin-top:6px; font-size:0.68rem; font-weight:800; color:#e6c66b; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.22); border-radius:6px; padding:2px 7px; }
+    .side-count { padding:14px 16px; border-radius:14px; border:1px solid rgba(212,175,55,0.20); background:linear-gradient(135deg, rgba(212,175,55,0.12), rgba(0,0,0,0.18)); display:flex; align-items:center; justify-content:space-between; }
+    .side-count .lbl { font-size:0.85rem; color:#d9cba9; font-weight:700; }
+    .side-count .num { font-size:1.7rem; font-weight:900; color:#f2d47d; line-height:1; }
+    .nav { display:flex; flex-direction:column; gap:6px; }
+    .nav-label { font-size:0.73rem; font-weight:800; color:#9f9278; padding:4px 10px 2px; letter-spacing:.4px; }
+    .nav-item { width:100%; text-align:right; border:1px solid transparent; background:transparent; color:#d8cfbb; font-family:inherit; font-size:0.92rem; font-weight:700; padding:11px 13px; border-radius:12px; cursor:pointer; display:flex; align-items:center; gap:11px; transition:all .18s; }
+    .nav-item .ic { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:0.95rem; background:rgba(212,175,55,0.08); color:#d9b956; flex-shrink:0; }
+    .nav-item:hover { background:rgba(212,175,55,0.07); color:#f7ecd0; }
+    .nav-item.active { background:linear-gradient(90deg, rgba(212,175,55,0.18), rgba(212,175,55,0.05)); border-color:rgba(212,175,55,0.35); color:#fbeab8; box-shadow:inset 3px 0 0 #e6c35c, 0 6px 20px rgba(0,0,0,0.2); }
+    .nav-item.active .ic { background:rgba(212,175,55,0.24); color:#ffe9a8; }
+    .side-foot { margin-top:auto; padding:12px 10px 2px; border-top:1px solid rgba(212,175,55,0.12); font-size:0.78rem; color:#b8b1a3; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#8ee2b2; box-shadow:0 0 8px rgba(142,226,178,0.65); flex-shrink:0; }
+    .side-foot .when { color:#8f8879; width:100%; padding-right:16px; font-size:0.72rem; }
 
+    /* ---------- بطاقات الإحصائيات ---------- */
+    .stats { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; padding:18px 24px 4px; }
+    .stat-card { position:relative; padding:16px 18px; border-radius:14px; border:1px solid rgba(212,175,55,0.18); background:linear-gradient(155deg, rgba(212,175,55,0.09), rgba(0,0,0,0.18)); overflow:hidden; }
+    .stat-card:before { content:''; position:absolute; top:0; right:16px; left:16px; height:1px; background:linear-gradient(90deg, transparent, rgba(243,215,122,0.55), transparent); }
+    .stat-card .k { font-size:0.80rem; color:#cabfa6; font-weight:700; }
+    .stat-card .v { margin-top:6px; font-size:1.75rem; font-weight:900; color:#f4d77e; line-height:1.1; }
+    .stat-card .sub { margin-top:3px; font-size:0.72rem; color:#8f8879; }
+
+    /* ---------- شريط الأدوات والجدول ---------- */
+    .toolbar { padding:16px 24px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .search, .select, .field { height:44px; border-radius:10px; border:1px solid rgba(212,175,55,0.2); background:rgba(0,0,0,0.28); color:var(--text); font-family:inherit; font-size:0.92rem; padding:0 14px; outline:none; transition:border-color .15s, box-shadow .15s; }
+    .search:focus, .select:focus, .field:focus { border-color:rgba(212,175,55,0.55); box-shadow:0 0 0 4px rgba(212,175,55,0.06); }
+    .search { width:min(320px, 100%); }
+    .select { min-width:170px; cursor:pointer; }
+    .select option { background:#17130d; color:#f7f3ea; }
+    .toolbar .spacer { flex:1; }
+    .sort-note { color:#a89d84; font-size:0.80rem; font-weight:600; }
     .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    table { width:100%; border-collapse:separate; border-spacing:0; min-width:860px; }
-    thead th { text-align:right; padding:16px 14px; font-size:0.84rem; font-weight:800; color:#d9c06a; background:rgba(212,175,55,0.07); border-bottom:1px solid rgba(212,175,55,0.22); white-space:nowrap; }
-    tbody td { padding:10px 10px; border-bottom:1px solid rgba(255,255,255,0.05); vertical-align:middle; }
-    tbody tr:hover td { background:rgba(212,175,55,0.03); }
-    .idx { width:56px; text-align:center; color:#b3a98c; font-weight:700; padding-right:8px; padding-left:8px; }
-    .cell-input { width:100%; min-width:140px; height:42px; border-radius:10px; border:1px solid rgba(212,175,55,0.16); background:rgba(0,0,0,0.28); color:#f5efe2; font-family:inherit; font-size:0.92rem; padding:0 12px; outline:none; transition:border-color .15s, box-shadow .15s; }
-    .cell-input:focus { border-color:rgba(212,175,55,0.55); box-shadow:0 0 0 3px rgba(212,175,55,0.07); }
-    .cell-input.code { font-family:ui-monospace, "SF Mono", Consolas, monospace; direction:ltr; text-align:left; }
-    .row-actions { white-space:nowrap; text-align:left; width:100px; }
-    .btn-icon { width:38px; height:38px; border-radius:10px; border:1px solid rgba(217,106,106,0.28); background:rgba(217,106,106,0.06); color:#f0b4b4; cursor:pointer; font-size:1rem; display:inline-grid; place-items:center; transition:all .15s; }
-    .btn-icon:hover { background:rgba(217,106,106,0.14); border-color:rgba(217,106,106,0.5); }
-    .empty { padding:40px 20px; text-align:center; color:#b8b1a3; }
-
-    .save-bar { padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; border-top:1px solid rgba(212,175,55,0.14); background:rgba(0,0,0,0.12); }
+    table { width:100%; border-collapse:separate; border-spacing:0; min-width:820px; }
+    thead th { text-align:right; padding:14px 16px; font-size:0.84rem; font-weight:800; color:#d9c06a; background:rgba(212,175,55,0.07); border-bottom:1px solid rgba(212,175,55,0.22); white-space:nowrap; }
+    tbody td { padding:11px 14px; border-bottom:1px solid rgba(255,255,255,0.05); vertical-align:middle; font-size:0.92rem; }
+    tbody tr:hover td { background:rgba(212,175,55,0.035); }
+    tbody tr.is-empty-row td { color:#8f8879; }
+    .code-chip { display:inline-block; direction:ltr; font-family:ui-monospace, "SF Mono", Consolas, monospace; font-size:0.86rem; font-weight:700; color:#f0d47a; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.22); padding:5px 11px; border-radius:8px; white-space:nowrap; }
+    .cell-name { font-weight:800; color:#f7f3ea; }
+    .cell-discord { direction:ltr; text-align:right; font-family:ui-monospace, "SF Mono", Consolas, monospace; font-size:0.82rem; color:#c7beab; word-break:break-word; }
+    .rank-pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:700; color:#e9d49a; background:rgba(212,175,55,0.09); border:1px solid rgba(212,175,55,0.18); white-space:nowrap; }
+    .muted { color:#8f8879; }
+    .row-actions { white-space:nowrap; text-align:left; }
+    .icon-btn { width:34px; height:34px; margin-inline-start:4px; border-radius:9px; border:1px solid rgba(212,175,55,0.22); background:rgba(212,175,55,0.06); color:#e8cc6a; cursor:pointer; font-size:0.9rem; display:inline-grid; place-items:center; transition:all .15s; }
+    .icon-btn:hover { background:rgba(212,175,55,0.16); border-color:rgba(212,175,55,0.5); }
+    .icon-btn.del { border-color:rgba(217,106,106,0.28); background:rgba(217,106,106,0.06); color:#f0b4b4; }
+    .icon-btn.del:hover { background:rgba(217,106,106,0.15); border-color:rgba(217,106,106,0.5); }
+    .empty { padding:44px 20px; text-align:center; color:#b8b1a3; }
+    .save-bar { padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; border-top:1px solid rgba(212,175,55,0.14); background:rgba(0,0,0,0.12); }
     .save-bar .left { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
     .status { color:#b8b1a3; font-size:0.86rem; min-height:1.2em; }
-    .status.ok { color:#8ee2b2; }
+    .status.ok { color:var(--ok); }
     .status.err { color:#f0b4b4; }
+
+    /* ---------- أقسام الموقع الأخرى ---------- */
+    .view { animation:viewIn .25s ease; }
+    @keyframes viewIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+    .section-body { padding:22px 24px; }
+    .section-title { font-size:1.05rem; font-weight:900; color:#f3d77a; margin:0 0 6px; }
+    .section-desc { color:var(--muted); font-size:0.88rem; line-height:1.8; margin:0 0 18px; }
+    .form-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+    .form-group { display:flex; flex-direction:column; gap:8px; }
+    .form-group.full { grid-column:1 / -1; }
+    .field-label { color:#e0c063; font-size:0.86rem; font-weight:800; }
+    .field-hint { color:#9f9278; font-size:0.76rem; }
+    .field { width:100%; }
+    .shift-preview { margin-top:16px; padding:14px 16px; border-radius:12px; border:1px solid rgba(212,175,55,0.28); background:rgba(212,175,55,0.08); font-size:0.86rem; line-height:1.8; color:#f2e3bd; }
+    .shift-preview.warn { border-color:rgba(217,106,106,0.35); background:rgba(217,106,106,0.08); color:#f3cece; }
+    .shift-preview b { color:#ffe6a0; }
+    .shift-preview ul { margin:6px 0 0; padding-inline-start:20px; }
+    .form-actions { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+    .divider { height:1px; background:rgba(212,175,55,0.14); margin:22px 0; }
+    .data-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .data-card { padding:18px; border-radius:14px; border:1px solid rgba(212,175,55,0.18); background:linear-gradient(155deg, rgba(212,175,55,0.07), rgba(0,0,0,0.16)); display:flex; flex-direction:column; gap:8px; }
+    .data-card h3 { margin:0; font-size:0.98rem; color:#f2d77e; font-weight:900; }
+    .data-card p { margin:0; color:var(--muted); font-size:0.82rem; line-height:1.75; flex:1; }
+    .data-card .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+    .backup-list { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+    .backup-item { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:11px 14px; border-radius:10px; border:1px solid rgba(212,175,55,0.16); background:rgba(0,0,0,0.18); font-size:0.84rem; }
+    .backup-item .when { color:#dfd3b8; font-weight:700; }
+    .backup-item .detail { color:#9f9278; font-size:0.78rem; }
+    .info-box { padding:14px 16px; border-radius:12px; background:rgba(212,175,55,0.06); border:1px solid rgba(212,175,55,0.18); color:#c9bea4; font-size:0.84rem; line-height:1.85; }
+    .info-box code { color:#f2d77e; }
+
+    /* ---------- النوافذ المنبثقة ---------- */
+    .modal-backdrop { position:fixed; inset:0; z-index:900; background:rgba(0,0,0,0.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:grid; place-items:center; padding:18px; }
+    .modal { width:min(620px, 100%); max-height:calc(100vh - 36px); overflow-y:auto; background:linear-gradient(160deg, rgba(34,29,21,0.76), rgba(15,13,10,0.72)); border:1px solid rgba(212,175,55,0.32); border-top-color:rgba(255,255,255,0.20); border-radius:20px; box-shadow:0 28px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 22px; border-bottom:1px solid rgba(212,175,55,0.16); }
+    .modal-head h2 { margin:0; font-size:1.18rem; font-weight:900; color:#f6e0a2; }
+    .modal-close { width:34px; height:34px; border-radius:9px; border:1px solid rgba(212,175,55,0.22); background:rgba(212,175,55,0.06); color:#e8cc6a; cursor:pointer; font-size:1rem; }
+    .modal-body { padding:20px 22px; }
+    .confirm-text { color:#e5dbc6; font-size:0.95rem; line-height:1.9; margin:0 0 16px; }
+    .confirm-list { margin:10px 0 0; padding-inline-start:20px; color:#e8d5a5; font-size:0.86rem; line-height:1.9; }
+    .modal-actions { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:20px; }
 
     .gate { max-width:560px; margin:60px auto 0; padding:34px 30px; }
     .gate h2 { margin:0 0 10px; font-size:1.5rem; color:#f6f0e0; }
     .gate p { margin:0 0 22px; color:#b8b1a3; line-height:1.9; }
-    .gate .field { width:100%; height:52px; border-radius:12px; border:1px solid rgba(212,175,55,0.25); background:rgba(0,0,0,0.28); color:#f5efe2; font-family:inherit; font-size:1rem; padding:0 16px; outline:none; margin-bottom:14px; }
-    .gate .field:focus { border-color:rgba(212,175,55,0.55); box-shadow:0 0 0 4px rgba(212,175,55,0.06); }
+    .gate .gate-field { width:100%; height:52px; border-radius:12px; border:1px solid rgba(212,175,55,0.25); background:rgba(0,0,0,0.28); color:#f5efe2; font-family:inherit; font-size:1rem; padding:0 16px; outline:none; margin-bottom:14px; }
+    .gate .gate-field:focus { border-color:rgba(212,175,55,0.55); box-shadow:0 0 0 4px rgba(212,175,55,0.06); }
     .gate .actions { display:flex; gap:10px; flex-wrap:wrap; }
     .gate .msg { margin-top:14px; color:#f0b4b4; min-height:1.2em; font-size:0.9rem; }
 
@@ -98,10 +172,9 @@
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .panel { background:linear-gradient(160deg, rgba(24,21,16,0.94), rgba(14,12,9,0.92)); }
+      .panel, .modal { background:linear-gradient(160deg, rgba(24,21,16,0.96), rgba(14,12,9,0.94)); }
       .toast { background:#1f1b16; }
     }
-
     @media (prefers-reduced-motion: no-preference) {
       @keyframes typeFade {
         0% { color: rgba(247,243,234,0.30); text-shadow: 0 0 14px rgba(212,175,55,0.40); }
@@ -109,17 +182,23 @@
         100% { color: #f7f3ea; text-shadow: 0 0 0 rgba(212,175,55,0); }
       }
       input.type-fade { animation: typeFade .2s cubic-bezier(.2,.7,.2,1); }
-
-      @keyframes lightSweep {
-        0% { background-position: -100% 50%, 0 0; }
-        100% { background-position: 200% 50%, 0 0; }
-      }
-      .brand:hover .name,
-      .brand-text .name:hover { animation: lightSweep 2.6s cubic-bezier(.33,0,.2,1); }
-      .panel-head h1:hover { animation: lightSweep 2.15s cubic-bezier(.33,0,.2,1); }
+      @keyframes lightSweep { 0% { background-position: -100% 50%, 0 0; } 100% { background-position: 200% 50%, 0 0; } }
+      .brand:hover .name, .brand-text .name:hover { animation: lightSweep 2.6s cubic-bezier(.33,0,.2,1); }
+      .panel-head h1:hover, .modal-head h2:hover { animation: lightSweep 2.15s cubic-bezier(.33,0,.2,1); }
     }
-
-    @media (max-width: 700px) { .page { width:min(1280px, calc(100% - 32px)); padding-top:18px; } .panel-head, .toolbar, .save-bar { padding-left:16px; padding-right:16px; } }
+    @media (max-width: 1060px) {
+      .shell { grid-template-columns:1fr; }
+      .sidebar { position:static; }
+      .nav { flex-direction:row; flex-wrap:wrap; }
+      .nav-label, .side-brand, .side-count, .side-foot { display:none; }
+      .nav-item { width:auto; flex:1 1 150px; }
+    }
+    @media (max-width: 760px) {
+      .page { width:calc(100% - 24px); }
+      .stats { grid-template-columns:repeat(2, minmax(0,1fr)); padding:14px 14px 4px; }
+      .panel-head, .toolbar, .section-body, .save-bar { padding-left:14px; padding-right:14px; }
+      .form-grid, .data-grid { grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
@@ -135,9 +214,7 @@
   <div class="page">
     <header>
       <a class="brand" href="index.html">
-        <div class="emblem" aria-hidden="true">
-          <img src="logo-hp1.gif" alt="HP1 EMS Logo" class="emblem-img" />
-        </div>
+        <div class="emblem" aria-hidden="true"><img src="logo-hp1.gif" alt="HP1 EMS Logo" class="emblem-img" /></div>
         <div class="brand-text">
           <div class="name">HP1 EMS</div>
           <div class="sub">لوحة إدارة الأكواد</div>
@@ -152,7 +229,7 @@
     <div id="gate" class="panel gate" style="display:none;">
       <h2>دخول لوحة الإدارة</h2>
       <p>هذه الصفحة محمية. للوصول إليها أدخل كلمة المرور السرية (أو ابحث عنها في شريط البحث بالموقع).</p>
-      <input id="gateInput" class="field" type="password" placeholder="كلمة المرور السرية" autocomplete="off" />
+      <input id="gateInput" class="gate-field" type="password" placeholder="كلمة المرور السرية" autocomplete="off" />
       <div class="actions">
         <button id="gateBtn" class="btn btn-primary" type="button">دخول</button>
         <a class="btn" href="index.html">رجوع</a>
@@ -160,272 +237,860 @@
       <div id="gateMsg" class="msg"></div>
     </div>
 
-    <div id="adminPanel" class="panel" style="display:none;">
-      <div class="panel-head">
-        <div>
-          <h1>إدارة الأكواد</h1>
-          <p>عدّل الأسماء، Discord ID، الرتبة، والكود. كود اللبس رقم واحد يطبق على جميع الأسماء.</p>
-        </div>
-        <div class="meta"><span id="count">0</span> سجل</div>
-      </div>
-
-      <div class="toolbar">
-        <div class="toolbar-row">
-          <div style="flex:1; min-width:min(320px,100%);">
-            <label class="field-label" for="globalOutfit">كود اللبس (يطبق على الجميع)</label>
-            <input id="globalOutfit" class="search" style="width:min(420px,100%);" type="text" placeholder="مثال: EMS-001" />
+    <div id="adminPanel" class="shell" style="display:none;">
+      <aside class="sidebar panel">
+        <div class="side-brand">
+          <div class="side-logo"><img src="logo-hp1.gif" alt="" /></div>
+          <div>
+            <div class="t">إدارة الأكواد</div>
+            <div class="s">نظام المسعفين</div>
+            <span class="local-badge">محلي · حفظ تلقائي</span>
           </div>
-          <div class="note">ملاحظة: بعد تعديل الرتبة/الاسم اضغط <b style="color:#e0c063;">حفظ التعديلات</b>. الحفظ محلي للمتصفح؛ لنشر التغييرات للجميع حدّث <code style="color:#e0c063;">data.js</code>.</div>
         </div>
-        <div class="toolbar-left">
-          <input id="filter" class="search" type="text" placeholder="تصفية سريع..." />
-          <button id="addBtn" class="btn" type="button">+ إضافة سجل</button>
+        <div class="side-count">
+          <span class="lbl">إجمالي المسعفين</span>
+          <span id="sideCount" class="num">0</span>
         </div>
-      </div>
+        <nav class="nav" aria-label="أقسام لوحة الإدارة">
+          <div class="nav-label">الأقسام</div>
+          <button class="nav-item active" data-view="dashboard" type="button"><span class="ic">◈</span> لوحة التحكم</button>
+          <button class="nav-item" data-view="add" type="button"><span class="ic">＋</span> إضافة مسعف</button>
+          <button class="nav-item" data-view="data" type="button"><span class="ic">⇅</span> إدارة البيانات</button>
+          <button class="nav-item" data-view="outfit" type="button"><span class="ic">✦</span> كود اللبس</button>
+        </nav>
+        <div class="side-foot"><span class="dot"></span> الحفظ تلقائي بعد كل عملية<span id="savedAt" class="when"></span></div>
+      </aside>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="idx">#</th>
-              <th>الاسم</th>
-              <th>Discord ID</th>
-              <th>الرتبة</th>
-              <th>الكود (Hilal)</th>
-              <th style="width:100px; text-align:left;">حذف</th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
+      <main class="main">
+        <!-- لوحة التحكم -->
+        <section id="view-dashboard" class="view panel">
+          <div class="panel-head">
+            <div>
+              <h1>لوحة أكواد المسعفين</h1>
+              <p>إدارة الأسماء، Discord ID، الرتب، والأكواد مع ترتيب تلقائي لا يستبدل أي مسعف.</p>
+            </div>
+            <div class="meta"><span id="count">0</span> سجل</div>
+          </div>
 
-      <div class="save-bar">
-        <div class="left">
-          <button id="saveBtn" class="btn btn-primary" type="button">حفظ التعديلات</button>
-          <button id="resetBtn" class="btn" type="button">استرجاع الافتراضي</button>
-          <button id="exportBtn" class="btn" type="button">تصدير JSON</button>
-        </div>
-        <div id="status" class="status"></div>
+          <div class="stats">
+            <div class="stat-card"><div class="k">إجمالي المسعفين</div><div id="statMedics" class="v">0</div><div class="sub">سجل باسم مسعف</div></div>
+            <div class="stat-card"><div class="k">الأكواد المستخدمة</div><div id="statUsed" class="v">0</div><div class="sub">أكواد بها مسعف</div></div>
+            <div class="stat-card"><div class="k">الأكواد الفارغة</div><div id="statEmpty" class="v">0</div><div class="sub">خانات جاهزة للإدراج</div></div>
+            <div class="stat-card"><div class="k">الرتب المختلفة</div><div id="statRanks" class="v">0</div><div class="sub">رتب مسجّلة</div></div>
+          </div>
+
+          <div class="toolbar">
+            <input id="filter" class="search" type="text" placeholder="بحث فوري بالاسم، الكود، أو Discord ID..." />
+            <select id="rankFilter" class="select" aria-label="تصفية حسب الرتبة"><option value="">كل الرتب</option></select>
+            <span class="spacer"></span>
+            <span class="sort-note">مرتّب تصاعديًا حسب الكود</span>
+            <button id="addBtn" class="btn btn-primary" type="button">＋ إضافة مسعف</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:150px;">الكود</th>
+                  <th>الاسم</th>
+                  <th>Discord ID</th>
+                  <th style="width:160px;">الرتبة</th>
+                  <th style="width:130px; text-align:left;">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="save-bar">
+            <div class="left">
+              <button id="exportJsQuick" class="btn btn-sm" type="button">تصدير data.js</button>
+              <button id="copyJsQuick" class="btn btn-sm" type="button">نسخ data.js</button>
+            </div>
+            <div id="status" class="status"></div>
+          </div>
+        </section>
+
+        <!-- إضافة / تعديل مسعف -->
+        <section id="view-add" class="view panel" style="display:none;">
+          <div class="panel-head">
+            <div>
+              <h1 id="formHeading">إضافة مسعف جديد</h1>
+              <p>عند إدخال كود مستخدم مسبقًا، يُزاح السجل التالي تلقائيًا خانة واحدة دون استبدال أي شخص.</p>
+            </div>
+            <div class="meta">ترتيب تلقائي</div>
+          </div>
+          <div class="section-body">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="field-label" for="fName">الاسم الكامل</label>
+                <input id="fName" class="field" type="text" placeholder="مثال: صالح العتيبي" autocomplete="off" />
+              </div>
+              <div class="form-group full">
+                <label class="field-label" for="fDiscord">Discord ID</label>
+                <input id="fDiscord" class="field" type="text" placeholder="مثال: صالح العتيبي@ | ᴴᴾ¹ ميم - 12" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="fCode">رقم / الكود</label>
+                <input id="fCode" class="field" type="text" placeholder="مثال: هلال - 20 أو 20" autocomplete="off" dir="ltr" style="text-align:right;" />
+                <span id="prefixHint" class="field-hint">البادئة الحالية: —</span>
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="fRank">الرتبة</label>
+                <select id="fRank" class="select" style="width:100%;"></select>
+              </div>
+            </div>
+            <div id="shiftPreview" class="shift-preview" style="display:none;"></div>
+            <div class="form-actions">
+              <button id="submitPerson" class="btn btn-primary" type="button">إضافة مع الترتيب التلقائي</button>
+              <button id="cancelPerson" class="btn" type="button">إلغاء</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- إدارة البيانات -->
+        <section id="view-data" class="view panel" style="display:none;">
+          <div class="panel-head">
+            <div>
+              <h1>إدارة قاعدة البيانات</h1>
+              <p>استيراد وتصدير JSON أو ملف <code>data.js</code>، مع نسخ احتياطية تلقائية واستعادة بنقرة واحدة.</p>
+            </div>
+            <div class="meta">حفظ محلي</div>
+          </div>
+          <div class="section-body">
+            <div class="data-grid">
+              <div class="data-card">
+                <h3>استيراد قاعدة JSON</h3>
+                <p>ملف JSON يحتوي على مصفوفة سجلات أو كائن <code>{ codes: [...] }</code> أو <code>{ settings, codes }</code>.</p>
+                <div class="acts"><button id="importJsonBtn" class="btn btn-primary btn-sm" type="button">اختيار ملف JSON</button></div>
+              </div>
+              <div class="data-card">
+                <h3>تصدير قاعدة JSON</h3>
+                <p>تنزيل نسخة كاملة من السجلات وكود اللبس بصيغة JSON.</p>
+                <div class="acts"><button id="exportJsonBtn" class="btn btn-sm" type="button">تنزيل JSON</button><button id="copyJsonBtn" class="btn btn-sm" type="button">نسخ JSON</button></div>
+              </div>
+              <div class="data-card">
+                <h3>استيراد ملف JavaScript</h3>
+                <p>استيراد ملف يحتوي على <code>const EMS_CODES = [...]</code> (مثل <code>data.js</code>) مع <code>EMS_SETTINGS</code> إن وُجد.</p>
+                <div class="acts"><button id="importJsBtn" class="btn btn-primary btn-sm" type="button">اختيار ملف JS</button></div>
+              </div>
+              <div class="data-card">
+                <h3>تصدير إلى data.js</h3>
+                <p>ملف جاهز للنسخ مباشرة إلى مشروع الموقع بنفس الصيغة الأصلية.</p>
+                <div class="acts"><button id="exportJsBtn" class="btn btn-sm" type="button">تنزيل data.js</button><button id="copyJsBtn" class="btn btn-sm" type="button">نسخ data.js</button></div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <h3 class="section-title">النسخ الاحتياطية</h3>
+            <p class="section-desc">تُنشأ نسخة تلقائيًا قبل كل عملية مهمة (إدراج بإزاحة، استيراد، استعادة، أو استرجاع افتراضي)، ويمكنك إنشاء نسخة يدوية في أي وقت.</p>
+            <div class="acts" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="makeBackupBtn" class="btn btn-sm" type="button">＋ إنشاء نسخة احتياطية</button>
+              <button id="restoreBtn" class="btn btn-sm" type="button">↺ استعادة آخر نسخة</button>
+              <button id="resetBtn" class="btn btn-danger btn-sm" type="button">استرجاع الافتراضي من data.js</button>
+            </div>
+            <div id="backupList" class="backup-list"></div>
+          </div>
+        </section>
+
+        <!-- كود اللبس -->
+        <section id="view-outfit" class="view panel" style="display:none;">
+          <div class="panel-head">
+            <div>
+              <h1>كود اللبس الموحّد</h1>
+              <p>قيمة واحدة تُطبّق على جميع الأسماء في صفحة الكود، وتُحفظ تلقائيًا في هذا المتصفح.</p>
+            </div>
+            <div class="meta">يطبّق على الجميع</div>
+          </div>
+          <div class="section-body">
+            <div class="form-group" style="max-width:460px;">
+              <label class="field-label" for="globalOutfit">كود اللبس</label>
+              <input id="globalOutfit" class="field" type="text" placeholder="مثال: MTLrJgxIcC" autocomplete="off" dir="ltr" style="text-align:right;" />
+              <span class="field-hint">لنشر الكود للجميع بشكل دائم، حدّث <code>EMS_SETTINGS.outfitCode</code> في ملف <code>data.js</code> ثم ارفع الملف.</span>
+            </div>
+            <div class="info-box" style="margin-top:18px;">
+              <b>ملاحظة النشر:</b> التعديلات هنا محفوظة محليًا في متصفحك فقط. لتعميمها على كل الزوار، صدّر ملف <code>data.js</code> من قسم «إدارة البيانات» وضعه مكان الملف الحالي في مشروع الموقع، ثم ارفعه إلى GitHub.
+            </div>
+            <div class="form-actions"><button id="saveOutfitBtn" class="btn btn-primary" type="button">حفظ كود اللبس</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" style="display:none;">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">تأكيد</h2>
+        <button id="modalClose" class="modal-close" type="button" aria-label="إغلاق">✕</button>
       </div>
+      <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="jsonFile" type="file" accept=".json,application/json" hidden />
+  <input id="jsFile" type="file" accept=".js,text/javascript,text/plain" hidden />
 
-  <script src="data.js?v=11"></script>
-  <script src="store.js?v=11"></script>
+  <script src="data.js?v=12"></script>
+  <script src="store.js?v=12"></script>
   <script>
-    const ADMIN_SECRET = 'emshp1adminn';
-    let rows = [];
-    let settings = { outfitCode: 'EMS-001' };
+    (function () {
+      'use strict';
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove('show'), 2000);
-    }
+      const ADMIN_SECRET = 'emshp1adminn';
+      const BACKUP_KEY = 'hp1_ems_backups_v1';
+      const STANDARD_RANKS = [
+        'مساعد صحي', 'فني', 'أخصائي', 'أخصائي أول', 'أخصائي استشاري',
+        'صيدلي', 'صيدلي أول', 'صيدلي استشاري', 'طبيب', 'طبيب نائب', 'طبيب استشاري'
+      ];
 
-    function escapeAttr(s) {
-      return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    }
+      let rows = [];
+      let settings = { outfitCode: 'EMS-001' };
+      let editingIndex = -1;
+      let activeView = 'dashboard';
+      let modalResolve = null;
 
-    function setStatus(msg, cls) {
-      const el = document.getElementById('status');
-      el.textContent = msg || '';
-      el.className = 'status ' + (cls || '');
-    }
+      const $ = id => document.getElementById(id);
+      const gate = $('gate');
+      const adminPanel = $('adminPanel');
+      const logoutBtn = $('logoutBtn');
 
-    const gate = document.getElementById('gate');
-    const adminPanel = document.getElementById('adminPanel');
-    const logoutBtn = document.getElementById('logoutBtn');
-
-    function openPanel() {
-      gate.style.display = 'none';
-      adminPanel.style.display = 'block';
-      logoutBtn.style.display = 'inline-flex';
-      render();
-    }
-
-    function showGate() {
-      gate.style.display = 'block';
-      adminPanel.style.display = 'none';
-      logoutBtn.style.display = 'none';
-    }
-
-    (function initAuth() {
-      const params = new URLSearchParams(window.location.search);
-      const key = params.get('key') || '';
-      if (key && key.toLowerCase() === ADMIN_SECRET.toLowerCase()) {
-        EMSStore.setAdminAuthed(true);
-        window.history.replaceState({}, '', 'admin.html');
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
-      if (EMSStore.isAdminAuthed()) openPanel(); else showGate();
-    })();
-
-    document.getElementById('gateBtn').addEventListener('click', function() {
-      const v = document.getElementById('gateInput').value.trim();
-      if (v.toLowerCase() === ADMIN_SECRET.toLowerCase()) {
-        EMSStore.setAdminAuthed(true);
-        document.getElementById('gateMsg').textContent = '';
-        openPanel();
-      } else {
-        document.getElementById('gateMsg').textContent = 'كلمة المرور غير صحيحة.';
+      function normName(s) {
+        return window.EMSMatch ? window.EMSMatch.normalize(s) : String(s || '').trim().toLowerCase();
       }
-    });
-    document.getElementById('gateInput').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') document.getElementById('gateBtn').click();
-    });
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove('show'), 2400);
+      }
+      function setStatus(msg, cls) {
+        const el = $('status');
+        el.textContent = msg || '';
+        el.className = 'status ' + (cls || '');
+      }
+      function nowLabel() {
+        const d = new Date();
+        return d.toLocaleString('ar-SA', { hour12: false });
+      }
 
-    logoutBtn.addEventListener('click', function() {
-      EMSStore.setAdminAuthed(false);
-      showGate();
-      showToast('تم قفل اللوحة');
-    });
-
-    function loadRows() {
-      rows = EMSStore.load();
-      if (!Array.isArray(rows)) rows = [];
-      settings = (EMSStore.loadSettings ? EMSStore.loadSettings() : { outfitCode: 'EMS-001' });
-      const outfitInput = document.getElementById('globalOutfit');
-      if (outfitInput) outfitInput.value = settings.outfitCode || '';
-    }
-
-    function render() {
-      loadRows();
-      applyFilter();
-    }
-
-    function syncRowsFromDOM() {
-      document.querySelectorAll('.cell-input').forEach(inp => {
-        const i = Number(inp.getAttribute('data-index'));
-        const field = inp.getAttribute('data-field');
-        if (!rows[i] || !field) return;
-        rows[i][field] = inp.value;
+      /* ---------- نافذة تأكيد منسّقة ---------- */
+      function askConfirm(title, htmlBody, okLabel, danger) {
+        $('modalTitle').textContent = title;
+        $('modalBody').innerHTML =
+          '<div class="confirm-text">' + htmlBody + '</div>' +
+          '<div class="modal-actions">' +
+            '<button id="confirmOk" class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" type="button">' + escapeHtml(okLabel || 'تأكيد') + '</button>' +
+            '<button id="confirmCancel" class="btn" type="button">إلغاء</button>' +
+          '</div>';
+        $('modalBackdrop').style.display = 'grid';
+        return new Promise(resolve => {
+          modalResolve = resolve;
+          const done = v => {
+            if (modalResolve) { const r = modalResolve; modalResolve = null; r(v); }
+            $('modalBackdrop').style.display = 'none';
+          };
+          $('confirmOk').onclick = () => done(true);
+          $('confirmCancel').onclick = () => done(false);
+        });
+      }
+      $('modalClose').onclick = () => { if (modalResolve) { const r = modalResolve; modalResolve = null; r(false); } $('modalBackdrop').style.display = 'none'; };
+      $('modalBackdrop').addEventListener('click', e => {
+        if (e.target === $('modalBackdrop') && modalResolve) { const r = modalResolve; modalResolve = null; r(false); }
+        $('modalBackdrop').style.display = 'none';
       });
-      const g = document.getElementById('globalOutfit');
-      if (g) settings.outfitCode = g.value;
-    }
 
-    function applyFilter() {
-      const q = (document.getElementById('filter').value || '').trim().toLowerCase();
-      const tbody = document.getElementById('tbody');
-      const filtered = rows.map((r, i) => ({ r, i })).filter(x => {
+      /* ---------- المصادقة ---------- */
+      function openPanel() {
+        gate.style.display = 'none';
+        adminPanel.style.display = 'grid';
+        logoutBtn.style.display = 'inline-flex';
+        loadAll();
+        switchView('dashboard');
+      }
+      function showGate() {
+        gate.style.display = 'block';
+        adminPanel.style.display = 'none';
+        logoutBtn.style.display = 'none';
+      }
+      (function initAuth() {
+        const params = new URLSearchParams(window.location.search);
+        const key = params.get('key') || '';
+        if (key && key.toLowerCase() === ADMIN_SECRET.toLowerCase()) {
+          EMSStore.setAdminAuthed(true);
+          window.history.replaceState({}, '', 'admin.html');
+        }
+        if (EMSStore.isAdminAuthed()) openPanel(); else showGate();
+      })();
+      $('gateBtn').addEventListener('click', () => {
+        if ($('gateInput').value.trim().toLowerCase() === ADMIN_SECRET.toLowerCase()) {
+          EMSStore.setAdminAuthed(true);
+          $('gateMsg').textContent = '';
+          openPanel();
+        } else {
+          $('gateMsg').textContent = 'كلمة المرور غير صحيحة.';
+        }
+      });
+      $('gateInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('gateBtn').click(); });
+      logoutBtn.addEventListener('click', () => { EMSStore.setAdminAuthed(false); showGate(); showToast('تم قفل اللوحة'); });
+
+      /* ---------- تحميل البيانات وحفظها ---------- */
+      function normalizeRow(r) {
+        return {
+          name: String(r && r.name != null ? r.name : '').trim(),
+          discordId: String(r && r.discordId != null ? r.discordId : '').trim(),
+          code: String(r && r.code != null ? r.code : '').trim(),
+          rank: String(r && r.rank != null ? r.rank : '').trim()
+        };
+      }
+      function loadAll() {
+        rows = (EMSStore.load() || []).map(normalizeRow);
+        settings = EMSStore.loadSettings ? EMSStore.loadSettings() : { outfitCode: (EMS_SETTINGS && EMS_SETTINGS.outfitCode) || 'EMS-001' };
+        $('globalOutfit').value = settings.outfitCode || '';
+        sortRows();
+        renderRankFilter();
+        renderAll();
+        setStatus('البيانات محمّلة · الحفظ تلقائي', 'ok');
+      }
+      function commit(message) {
+        rows = rows.map(normalizeRow);
+        sortRows();
+        rows = EMSStore.save(rows);
+        if (EMSStore.saveSettings) EMSStore.saveSettings(settings);
+        $('savedAt').textContent = 'آخر حفظ: ' + nowLabel();
+        renderRankFilter();
+        renderAll();
+        if (message) { setStatus(message, 'ok'); showToast(message); }
+      }
+
+      /* ---------- تحليل الأكواد ودعم أي بادئة ---------- */
+      function parseCode(value) {
+        const s = String(value || '').trim();
+        const m = s.match(/^(.*?)([\s\-_–—:]+)?(\d+)\s*$/);
+        if (!m) return { prefix: s, sep: ' - ', num: null, pad: 0, key: s + '| - ' };
+        const prefix = m[1].trim();
+        const sep = m[2] || ' - ';
+        const num = parseInt(m[3], 10);
+        return { prefix, sep, num, pad: m[3].length, key: prefix + '|' + sep };
+      }
+      function formatCode(part, num, pad) {
+        const n = (pad && pad > 1) ? String(num).padStart(pad, '0') : String(num);
+        return part.prefix ? (part.prefix + part.sep + n) : n;
+      }
+      function dominantPart() {
+        const counts = {};
+        rows.forEach(r => {
+          const p = parseCode(r.code);
+          if (p.num == null || !p.prefix) return;
+          counts[p.key] = (counts[p.key] || 0) + 1;
+        });
+        let best = null, bestN = -1;
+        Object.keys(counts).forEach(k => { if (counts[k] > bestN) { bestN = counts[k]; best = k; } });
+        if (best) {
+          const first = rows.find(r => parseCode(r.code).key === best);
+          return parseCode(first.code);
+        }
+        return { prefix: 'هــلال', sep: ' - ', num: null, pad: 0, key: 'هــلال| - ' };
+      }
+      function codeOrder(r) {
+        const p = parseCode(r.code);
+        return { key: p.key, num: p.num == null ? Number.MAX_SAFE_INTEGER : p.num };
+      }
+      function sortRows() {
+        const dom = dominantPart();
+        rows.sort((a, b) => {
+          const x = codeOrder(a), y = codeOrder(b);
+          const xEmpty = !a.name && !a.code, yEmpty = !b.name && !b.code;
+          if (xEmpty !== yEmpty) return xEmpty ? 1 : -1;
+          if (x.key !== y.key) {
+            if (x.key === dom.key) return -1;
+            if (y.key === dom.key) return 1;
+            return x.key.localeCompare(y.key, 'ar');
+          }
+          if (x.num !== y.num) return x.num - y.num;
+          return a.name.localeCompare(b.name, 'ar');
+        });
+      }
+
+      /* ---------- إحصائيات وجدول ---------- */
+      function renderStats() {
+        const medics = rows.filter(r => r.name);
+        const usedCodes = rows.filter(r => r.name && r.code);
+        const emptyCodes = rows.filter(r => !r.name && r.code);
+        const ranks = new Set(medics.map(r => r.rank).filter(Boolean));
+        $('sideCount').textContent = String(medics.length);
+        $('count').textContent = String(rows.length);
+        $('statMedics').textContent = String(medics.length);
+        $('statUsed').textContent = String(usedCodes.length);
+        $('statEmpty').textContent = String(emptyCodes.length);
+        $('statRanks').textContent = String(ranks.size);
+      }
+      function allRanks() {
+        const set = new Set(STANDARD_RANKS);
+        rows.forEach(r => { if (r.rank) set.add(r.rank); });
+        return Array.from(set);
+      }
+      function renderRankFilter() {
+        const sel = $('rankFilter');
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">كل الرتب</option>' + allRanks().map(r => '<option value="' + escapeHtml(r) + '">' + escapeHtml(r) + '</option>').join('');
+        sel.value = prev;
+        const rankSel = $('fRank');
+        const rprev = rankSel.value;
+        rankSel.innerHTML = '<option value="">بدون رتبة</option>' + allRanks().map(r => '<option value="' + escapeHtml(r) + '">' + escapeHtml(r) + '</option>').join('');
+        rankSel.value = rprev;
+      }
+      function matchesQuery(r, q) {
         if (!q) return true;
-        return (x.r.name||'').toLowerCase().includes(q)
-          || (x.r.discordId||'').toLowerCase().includes(q)
-          || (x.r.rank||'').toLowerCase().includes(q)
-          || (x.r.code||'').toLowerCase().includes(q);
-      });
+        const ql = q.toLowerCase();
+        if ((r.name || '').toLowerCase().includes(ql) ||
+            (r.code || '').toLowerCase().includes(ql) ||
+            (r.discordId || '').toLowerCase().includes(ql) ||
+            (r.rank || '').toLowerCase().includes(ql)) return true;
+        return !!(window.EMSMatch && window.EMSMatch.score(q, r) >= 60);
+      }
+      function renderTable() {
+        const q = $('filter').value.trim();
+        const rank = $('rankFilter').value;
+        const list = rows.map((r, i) => ({ r, i })).filter(x =>
+          (!rank || x.r.rank === rank) && matchesQuery(x.r, q)
+        );
+        const tbody = $('tbody');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="empty">لا توجد سجلات مطابقة.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(x => {
+          const r = x.r, i = x.i;
+          const copyText = '⛑️ ' + (r.code || 'هــلال - 00') + ' | ' + (r.rank || '') + ' | هــيــئــة الــهــلال الأحــمــر الــســعــودي ⛑️';
+          return '<tr class="' + (r.name ? '' : 'is-empty-row') + '">' +
+            '<td>' + (r.code ? '<span class="code-chip">' + escapeHtml(r.code) + '</span>' : '<span class="muted">—</span>') + '</td>' +
+            '<td class="cell-name">' + (r.name ? escapeHtml(r.name) : '<span class="muted">خانة فارغة</span>') + '</td>' +
+            '<td class="cell-discord">' + (r.discordId ? escapeHtml(r.discordId) : '<span class="muted">—</span>') + '</td>' +
+            '<td>' + (r.rank ? '<span class="rank-pill">' + escapeHtml(r.rank) + '</span>' : '<span class="muted">—</span>') + '</td>' +
+            '<td class="row-actions">' +
+              '<button class="icon-btn" data-edit="' + i + '" title="تعديل" type="button">✎</button>' +
+              '<button class="icon-btn" data-copy="' + escapeHtml(copyText) + '" title="نسخ نص الكود" type="button">⧉</button>' +
+              '<button class="icon-btn del" data-del="' + i + '" title="حذف" type="button">✕</button>' +
+            '</td></tr>';
+        }).join('');
+      }
+      function renderAll() { renderStats(); renderTable(); renderBackups(); }
 
-      document.getElementById('count').textContent = String(rows.length);
+      /* ---------- الترتيب التلقائي للأكواد (أهم ميزة) ---------- */
+      // يحسب خطة الإدراج دون تعديل البيانات، ويعيد:
+      // { nextRows, changes, targetCode, conflict, duplicateIndex }
+      function planInsert(input, editIndex) {
+        const dom = dominantPart();
+        let codeStr = String(input.code || '').trim();
+        if (/^\d+$/.test(codeStr)) codeStr = formatCode(dom, parseInt(codeStr, 10), 0);
+        let target = parseCode(codeStr);
+        if (target.num == null) target = parseCode(formatCode(dom, nextFreeNumber(dom), 0));
 
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty">لا توجد سجلات.</td></tr>';
-        return;
+        const key = target.key;
+        const nm = normName(input.name);
+        const dc = String(input.discordId || '').trim().toLowerCase();
+
+        // قاعدة 6 و7: الشخص الموجود يُحدَّث ولا يكرر
+        let dupIndex = -1, dupReason = '';
+        for (let i = 0; i < rows.length; i++) {
+          if (i === editIndex) continue;
+          const r = rows[i];
+          if (!r.name) continue;
+          const sameName = nm && normName(r.name) === nm;
+          const sameDiscord = dc && r.discordId && r.discordId.trim().toLowerCase() === dc;
+          if (sameName || sameDiscord) { dupIndex = i; dupReason = sameName && sameDiscord ? 'الاسم و Discord ID' : sameName ? 'الاسم' : 'Discord ID'; break; }
+        }
+
+        const base = rows.map((r, i) => ({ r: Object.assign({}, r), orig: i }));
+        const working = dupIndex >= 0 ? base.filter(x => x.orig !== dupIndex) : base.filter(x => x.orig !== editIndex);
+        const predecessor = editIndex >= 0 ? Object.assign({}, rows[editIndex]) : null;
+        const person = dupIndex >= 0 ? Object.assign({}, rows[dupIndex], {
+          name: input.name || rows[dupIndex].name,
+          discordId: input.discordId || rows[dupIndex].discordId,
+          rank: input.rank || rows[dupIndex].rank
+        }) : (predecessor || { name: '', discordId: '', rank: '', code: '' });
+        person.name = String(input.name || '').trim();
+        person.discordId = String(input.discordId || '').trim();
+        person.rank = String(input.rank || '').trim();
+
+        const changes = [];
+        let conflict = null;
+
+        // قاعدة 10: تعارض بيانات الشخص مع سجل آخر
+        if (dupIndex >= 0) {
+          const other = rows[dupIndex];
+          const nameDiff = nm && normName(other.name) !== nm;
+          const discordDiff = dc && other.discordId && other.discordId.trim().toLowerCase() !== dc;
+          if (nameDiff || discordDiff) {
+            conflict = 'السجل المطابق (' + other.name + ') يختلف في ' +
+              (nameDiff && discordDiff ? 'الاسم و Discord ID' : nameDiff ? 'الاسم' : 'Discord ID') +
+              '؛ راجع البيانات قبل التأكيد.';
+          }
+        }
+
+        const occupiedAt = n => working.find(x => {
+          const p = parseCode(x.r.code);
+          return p.key === key && p.num === n && !!x.r.name;
+        });
+        const slotAt = n => working.find(x => {
+          const p = parseCode(x.r.code);
+          return p.key === key && p.num === n;
+        });
+
+        const occupant = occupiedAt(target.num);
+        if (occupant) {
+          // قاعدة 3 و4 و5: لا استبدال → إزاحة السجلات المتتالية حتى أول خانة فارغة أو إنشاء كود جديد
+          const run = [];
+          let n = target.num;
+          while (true) {
+            const hit = occupiedAt(n);
+            if (!hit) break;
+            run.push({ item: hit, from: n, to: n + 1 });
+            n++;
+            if (n > 5000) break; // حماية
+          }
+          const holeNum = target.num + run.length;
+          let hole = slotAt(holeNum);
+          if (!hole) {
+            hole = { r: { name: '', discordId: '', rank: '', code: formatCode(target, holeNum, target.pad) }, orig: -1 };
+            working.push(hole);
+            changes.push('إنشاء خانة جديدة: ' + hole.r.code);
+          } else {
+            // استهلاك خانة فارغة عند الإزاحة حتى لا يتكرر الكود
+            working.splice(working.indexOf(hole), 1);
+          }
+          const freeTarget = slotAt(target.num);
+          if (freeTarget && !freeTarget.r.name) {
+            working.splice(working.indexOf(freeTarget), 1);
+          }
+          // إزاحة من الأعلى إلى الأدنى للحفاظ على كل البيانات
+          for (let k = run.length - 1; k >= 0; k--) {
+            const step = run[k];
+            step.item.r.code = formatCode(target, step.to, target.pad);
+            changes.push(step.item.r.name + ': ' + formatCode(target, step.from, target.pad) + ' ← ' + step.item.r.code);
+          }
+          person.code = formatCode(target, target.num, target.pad);
+          working.push({ r: person, orig: -1 });
+        } else {
+          const free = slotAt(target.num);
+          if (free) {
+            // خانة فارغة فقط (لا يوجد مسعف)
+            working[working.indexOf(free)].r = person;
+          } else {
+            working.push({ r: person, orig: -1 });
+          }
+          person.code = formatCode(target, target.num, target.pad);
+        }
+
+        return {
+          nextRows: working.map(x => x.r),
+          changes,
+          targetCode: person.code,
+          conflict,
+          duplicateIndex: dupIndex,
+          duplicateReason: dupReason,
+          shifted: changes.length > 0
+        };
+      }
+      function nextFreeNumber(part) {
+        const used = new Set();
+        rows.forEach(r => { const p = parseCode(r.code); if (p.key === part.key && p.num != null) used.add(p.num); });
+        let n = 1;
+        while (used.has(n)) n++;
+        return n;
       }
 
-      tbody.innerHTML = filtered.map((x, idx) => {
-        const r = x.r;
-        const i = x.i;
-        return `
-          <tr data-index="${i}">
-            <td class="idx">${idx + 1}</td>
-            <td><input class="cell-input" data-field="name" data-index="${i}" value="${escapeAttr(r.name)}" placeholder="الاسم" /></td>
-            <td><input class="cell-input code" data-field="discordId" data-index="${i}" value="${escapeAttr(r.discordId)}" placeholder="discord id" /></td>
-            <td><input class="cell-input" data-field="rank" data-index="${i}" value="${escapeAttr(r.rank)}" placeholder="رتبة الطبيب" /></td>
-            <td><input class="cell-input code" data-field="code" data-index="${i}" value="${escapeAttr(r.code)}" placeholder="Hilal - 00" /></td>
-            <td class="row-actions"><button class="btn-icon" data-del="${i}" title="حذف" type="button">✕</button></td>
-          </tr>
-        `;
-      }).join('');
-    }
+      /* ---------- نموذج إضافة / تعديل ---------- */
+      function switchView(view) {
+        activeView = view;
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+        ['dashboard', 'add', 'data', 'outfit'].forEach(v => { $('view-' + v).style.display = (v === view ? 'block' : 'none'); });
+        if (view === 'add') {
+          $('prefixHint').textContent = 'البادئة الحالية: ' + (dominantPart().prefix || '—') + ' (يمكنك إدخال أي بادئة أخرى)';
+          $('fCode').placeholder = 'مثال: ' + formatCode(dominantPart(), nextFreeNumber(dominantPart()), 0) + ' أو ' + nextFreeNumber(dominantPart());
+          updateShiftPreview();
+        }
+      }
+      function openForm(index) {
+        editingIndex = index == null ? -1 : index;
+        renderRankFilter();
+        if (editingIndex >= 0) {
+          const r = rows[editingIndex];
+          $('formHeading').textContent = 'تعديل سجل: ' + (r.name || r.code || 'بدون اسم');
+          $('submitPerson').textContent = 'حفظ التعديل مع الترتيب التلقائي';
+          $('fName').value = r.name || '';
+          $('fDiscord').value = r.discordId || '';
+          $('fCode').value = r.code || '';
+          $('fRank').value = r.rank || '';
+        } else {
+          $('formHeading').textContent = 'إضافة مسعف جديد';
+          $('submitPerson').textContent = 'إضافة مع الترتيب التلقائي';
+          $('fName').value = '';
+          $('fDiscord').value = '';
+          $('fCode').value = formatCode(dominantPart(), nextFreeNumber(dominantPart()), 0);
+          $('fRank').value = '';
+        }
+        switchView('add');
+        $('fName').focus();
+      }
+      function formInput() {
+        return { name: $('fName').value.trim(), discordId: $('fDiscord').value.trim(), code: $('fCode').value.trim(), rank: $('fRank').value };
+      }
+      function updateShiftPreview() {
+        const box = $('shiftPreview');
+        const inp = formInput();
+        if (!inp.name && editingIndex < 0) { box.style.display = 'none'; return; }
+        const plan = planInsert(inp, editingIndex);
+        let html = '<b>النتيجة المتوقعة:</b> يُدرج «' + escapeHtml(inp.name || rows[editingIndex].name) + '» في الكود <b>' + escapeHtml(plan.targetCode) + '</b>';
+        let warn = false;
+        if (plan.duplicateIndex >= 0) {
+          html += '<br>ملاحظة: يوجد سجل مطابق بالفعل (' + escapeHtml(plan.duplicateReason) + ') — سيتم <b>تحديثه</b> بدل تكراره.';
+        }
+        if (plan.changes.length) {
+          warn = true;
+          html += '<br><b>سيتم إزاحة ' + plan.changes.length + ' سجل تلقائيًا مع الحفاظ على بيانات الجميع:</b><ul>';
+          html += plan.changes.slice(0, 12).map(c => '<li>' + escapeHtml(c) + '</li>').join('');
+          if (plan.changes.length > 12) html += '<li>…و ' + (plan.changes.length - 12) + ' سجلًا إضافيًا</li>';
+          html += '</ul>';
+        } else {
+          html += '<br>لا توجد إزاحة مطلوبة؛ الكود متاح مباشرة.';
+        }
+        if (plan.conflict) { warn = true; html += '<br><b>تنبيه تعارض:</b> ' + escapeHtml(plan.conflict); }
+        box.innerHTML = html;
+        box.className = 'shift-preview' + (warn ? ' warn' : '');
+        box.style.display = 'block';
+      }
+      ['fName', 'fDiscord', 'fCode', 'fRank'].forEach(id => $(id).addEventListener('input', updateShiftPreview));
+      $( 'fRank' ).addEventListener('change', updateShiftPreview);
 
-    document.getElementById('filter').addEventListener('input', function() {
-      syncRowsFromDOM();
-      applyFilter();
-    });
+      $('submitPerson').addEventListener('click', async () => {
+        const inp = formInput();
+        if (!inp.name) { showToast('أدخل الاسم الكامل أولًا'); $('fName').focus(); return; }
+        const plan = planInsert(inp, editingIndex);
+        let body = 'سيتم ' + (editingIndex >= 0 ? 'تعديل السجل' : (plan.duplicateIndex >= 0 ? 'تحديث السجل الموجود' : 'إضافة «' + escapeHtml(inp.name) + '»')) +
+          ' في الكود <b style="color:#ffe6a0;">' + escapeHtml(plan.targetCode) + '</b>.';
+        if (plan.changes.length) {
+          body += '<br><br><b>الإزاحة التلقائية (' + plan.changes.length + ' سجل):</b><ul class="confirm-list">' +
+            plan.changes.slice(0, 15).map(c => '<li>' + escapeHtml(c) + '</li>').join('') +
+            (plan.changes.length > 15 ? '<li>…و ' + (plan.changes.length - 15) + ' سجلًا إضافيًا</li>' : '') + '</ul>';
+        }
+        if (plan.duplicateIndex >= 0) body += '<br><br>سيُحدَّث سجل «' + escapeHtml(rows[plan.duplicateIndex].name) + '» دون إنشاء تكرار.';
+        if (plan.conflict) body += '<br><br><b style="color:#f0b4b4;">تعارض في البيانات:</b> ' + escapeHtml(plan.conflict);
+        body += '<br><br>تُنشأ نسخة احتياطية تلقائيًا قبل التنفيذ.';
+        const ok = await askConfirm(plan.changes.length ? 'تأكيد الإدراج مع الإزاحة' : 'تأكيد الحفظ', body, 'تنفيذ', false);
+        if (!ok) return;
+        makeBackup(true);
+        rows = plan.nextRows;
+        editingIndex = -1;
+        commit('تم الحفظ مع الترتيب التلقائي');
+        switchView('dashboard');
+      });
+      $('cancelPerson').addEventListener('click', () => switchView('dashboard'));
 
-    document.getElementById('tbody').addEventListener('input', function(e) {
-      const inp = e.target.closest('.cell-input');
-      if (!inp) return;
-      const i = Number(inp.getAttribute('data-index'));
-      const field = inp.getAttribute('data-field');
-      if (!rows[i]) return;
-      rows[i][field] = inp.value;
-      setStatus('هناك تغييرات غير محفوظة...', '');
-    });
-
-    document.getElementById('globalOutfit').addEventListener('input', function() {
-      settings.outfitCode = this.value;
-      setStatus('هناك تغييرات غير محفوظة...', '');
-    });
-
-    document.getElementById('tbody').addEventListener('click', function(e) {
-      const btn = e.target.closest('[data-del]');
-      if (!btn) return;
-      syncRowsFromDOM();
-      const i = Number(btn.getAttribute('data-del'));
-      if (!rows[i]) return;
-      if (!confirm('حذف سجل "' + (rows[i].name || '') + '"؟')) return;
-      rows.splice(i, 1);
-      applyFilter();
-      setStatus('تم حذف السجل (لم يُحفظ بعد).', '');
-    });
-
-    document.getElementById('addBtn').addEventListener('click', function() {
-      syncRowsFromDOM();
-      rows.unshift({ name: '', discordId: '', rank: '', code: 'Hilal - ' });
-      applyFilter();
-      setStatus('تمت إضافة سجل جديد (لم يُحفظ بعد).', '');
-      const first = document.querySelector('.cell-input[data-field="name"]');
-      if (first) first.focus();
-    });
-
-    document.getElementById('saveBtn').addEventListener('click', function() {
-      syncRowsFromDOM();
-      rows = rows.map(r => ({
-        name: String(r.name||'').trim(),
-        discordId: String(r.discordId||'').trim(),
-        rank: String(r.rank||'').trim(),
-        code: String(r.code||'').trim()
+      /* ---------- تفاعلات الجدول ---------- */
+      $('tbody').addEventListener('click', async e => {
+        const edit = e.target.closest('[data-edit]');
+        const copy = e.target.closest('[data-copy]');
+        const del = e.target.closest('[data-del]');
+        if (edit) { openForm(Number(edit.dataset.edit)); return; }
+        if (copy) {
+          try { await navigator.clipboard.writeText(copy.dataset.copy); showToast('تم نسخ نص الكود'); }
+          catch (err) { showToast('تعذّر النسخ'); }
+          return;
+        }
+        if (del) {
+          const i = Number(del.dataset.del);
+          const r = rows[i];
+          if (!r) return;
+          const ok = await askConfirm('حذف السجل', 'هل تريد حذف «' + escapeHtml(r.name || r.code || 'هذا السجل') + '» (' + escapeHtml(r.code || 'بدون كود') + ')؟<br>سيُنشأ نسخة احتياطية قبل الحذف.', 'حذف', true);
+          if (!ok) return;
+          makeBackup(true);
+          rows.splice(i, 1);
+          commit('تم حذف السجل');
+        }
+      });
+      $('filter').addEventListener('input', renderTable);
+      $('rankFilter').addEventListener('change', renderTable);
+      $('addBtn').addEventListener('click', () => openForm(-1));
+      document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => {
+        const v = b.dataset.view;
+        if (v === 'add') openForm(-1); else switchView(v);
       }));
-      settings.outfitCode = String(document.getElementById('globalOutfit').value || '').trim() || (EMS_SETTINGS.outfitCode || 'EMS-001');
-      EMSStore.save(rows);
-      if (EMSStore.saveSettings) EMSStore.saveSettings(settings);
-      setStatus('تم الحفظ بنجاح.', 'ok');
-      showToast('تم حفظ التعديلات');
-      applyFilter();
-    });
 
-    document.getElementById('resetBtn').addEventListener('click', function() {
-      if (!confirm('استرجاع البيانات الافتراضية من ملف data.js؟ سيتم استبدال التعديلات المحفوظة على هذا المتصفح.')) return;
-      rows = EMSStore.reset();
-      settings = (EMSStore.resetSettings ? EMSStore.resetSettings() : { outfitCode: 'EMS-001' });
-      document.getElementById('globalOutfit').value = settings.outfitCode || '';
-      setStatus('تم استرجاع الافتراضي.', 'ok');
-      showToast('تم استرجاع الافتراضي');
-      applyFilter();
-    });
+      $('globalOutfit').addEventListener('input', () => {
+        settings.outfitCode = $('globalOutfit').value.trim();
+        EMSStore.saveSettings(settings);
+        $('savedAt').textContent = 'آخر حفظ: ' + nowLabel();
+      });
+      $('saveOutfitBtn').addEventListener('click', () => {
+        settings.outfitCode = $('globalOutfit').value.trim() || (EMS_SETTINGS && EMS_SETTINGS.outfitCode) || 'EMS-001';
+        $('globalOutfit').value = settings.outfitCode;
+        EMSStore.saveSettings(settings);
+        setStatus('تم حفظ كود اللبس.', 'ok');
+        showToast('تم حفظ كود اللبس');
+      });
 
-    document.getElementById('exportBtn').addEventListener('click', function() {
-      syncRowsFromDOM();
-      settings.outfitCode = String(document.getElementById('globalOutfit').value || '').trim() || (EMS_SETTINGS.outfitCode || 'EMS-001');
-      const payload = JSON.stringify({ settings, codes: rows }, null, 2);
-      navigator.clipboard?.writeText(payload).then(() => {
-        showToast('تم نسخ JSON');
-        setStatus('تم نسخ JSON إلى الحافظة (يمكنك لصقه في data.js).', 'ok');
-      }).catch(() => {
-        const blob = new Blob([payload], {type:'application/json'});
+      /* ---------- النسخ الاحتياطية ---------- */
+      function getBackups() {
+        try { const v = JSON.parse(localStorage.getItem(BACKUP_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (e) { return []; }
+      }
+      function saveBackups(list) {
+        try { localStorage.setItem(BACKUP_KEY, JSON.stringify(list.slice(0, 8))); } catch (e) {}
+      }
+      function makeBackup(silent) {
+        const list = getBackups();
+        list.unshift({ at: nowLabel(), rows: rows.map(normalizeRow), settings: Object.assign({}, settings) });
+        saveBackups(list);
+        renderBackups();
+        if (!silent) showToast('تم إنشاء نسخة احتياطية');
+      }
+      function renderBackups() {
+        const list = getBackups();
+        const box = $('backupList');
+        if (!list.length) { box.innerHTML = '<div class="backup-item"><span class="detail">لا توجد نسخ احتياطية بعد.</span></div>'; return; }
+        box.innerHTML = list.slice(0, 5).map((b, i) => {
+          const medics = (b.rows || []).filter(r => r.name).length;
+          return '<div class="backup-item"><div><div class="when">' + escapeHtml(b.at) + '</div>' +
+            '<div class="detail">' + medics + ' مسعف · ' + (b.rows || []).length + ' سجل</div></div>' +
+            '<button class="btn btn-sm" data-restore="' + i + '" type="button">استعادة</button></div>';
+        }).join('');
+      }
+      $('makeBackupBtn').addEventListener('click', () => makeBackup(false));
+      $('restoreBtn').addEventListener('click', async () => {
+        const list = getBackups();
+        if (!list.length) { showToast('لا توجد نسخة احتياطية'); return; }
+        await restoreBackup(0);
+      });
+      $('backupList').addEventListener('click', async e => {
+        const b = e.target.closest('[data-restore]');
+        if (b) await restoreBackup(Number(b.dataset.restore));
+      });
+      async function restoreBackup(idx) {
+        const list = getBackups();
+        const b = list[idx];
+        if (!b || !Array.isArray(b.rows)) return;
+        const ok = await askConfirm('استعادة نسخة احتياطية', 'سيتم استبدال البيانات الحالية بالنسخة المؤرخة <b>' + escapeHtml(b.at) + '</b>.<br>تُنشأ نسخة احتياطية من الوضع الحالي قبل الاستعادة.', 'استعادة', false);
+        if (!ok) return;
+        makeBackup(true);
+        rows = b.rows.map(normalizeRow);
+        if (b.settings && b.settings.outfitCode) { settings = { outfitCode: b.settings.outfitCode }; $('globalOutfit').value = settings.outfitCode; }
+        commit('تمت استعادة النسخة الاحتياطية');
+      }
+
+      /* ---------- الاستيراد والتصدير ---------- */
+      function jsonPayload() {
+        return JSON.stringify({ settings: settings, codes: rows.map(r => ({ name: r.name, discordId: r.discordId, code: r.code, rank: r.rank })) }, null, 2);
+      }
+      function jsPayload() {
+        const lines = rows.map(r => '  ' + JSON.stringify({ name: r.name, discordId: r.discordId, code: r.code, rank: r.rank }));
+        return '// قاعدة البيانات - عدّل هذه القائمة كما تريد\n' +
+          '// لكل سجل الحقول: name, discordId, code, rank\n' +
+          'const EMS_CODES = [\n' + lines.join(',\n') + '\n];\n\n' +
+          'const EMS_SETTINGS = ' + JSON.stringify({ outfitCode: settings.outfitCode }) + ';\n';
+      }
+      function downloadFile(name, text, mime) {
+        const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'ems-codes.json';
+        a.download = name;
+        document.body.appendChild(a);
         a.click();
-        URL.revokeObjectURL(a.href);
-        setStatus('تم تنزيل ملف JSON.', 'ok');
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      async function copyText(text, okMsg) {
+        try { await navigator.clipboard.writeText(text); showToast(okMsg); setStatus(okMsg, 'ok'); }
+        catch (e) { showToast('تعذّر النسخ، استخدم التنزيل'); }
+      }
+      function normalizeImport(list) {
+        if (!Array.isArray(list)) throw new Error('الملف لا يحتوي على مصفوفة سجلات.');
+        return list.map(normalizeRow);
+      }
+      function extractEMSArray(text) {
+        const m = text.match(/(?:const|let|var)\s+EMS_CODES\s*=\s*(\[[\s\S]*?\])\s*;?/);
+        if (m) return JSON.parse(m[1]);
+        const start = text.indexOf('EMS_CODES');
+        const bracket = text.indexOf('[', start);
+        if (start < 0 || bracket < 0) throw new Error('لم يُعثر على const EMS_CODES في الملف.');
+        let depth = 0, inStr = false, esc = false, end = -1;
+        for (let i = bracket; i < text.length; i++) {
+          const ch = text[i];
+          if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+          if (ch === '"') { inStr = true; continue; }
+          if (ch === '[') depth++;
+          else if (ch === ']') { depth--; if (depth === 0) { end = i + 1; break; } }
+        }
+        if (end < 0) throw new Error('صيغة المصفوفة غير مكتملة.');
+        return JSON.parse(text.slice(bracket, end));
+      }
+      function extractOutfit(text) {
+        const m = text.match(/EMS_SETTINGS\s*=\s*(\{[\s\S]*?\})\s*;?/);
+        if (!m) return null;
+        try { const o = JSON.parse(m[1]); return o && o.outfitCode ? String(o.outfitCode) : null; }
+        catch (e) { return null; }
+      }
+      async function applyImport(list, newOutfit, label) {
+        const clean = normalizeImport(list);
+        const ok = await askConfirm('تأكيد الاستيراد',
+          'سيتم استيراد <b>' + clean.length + '</b> سجل من ' + escapeHtml(label) + '، واستبدال البيانات الحالية.<br>تُنشأ نسخة احتياطية تلقائيًا قبل الاستيراد.',
+          'استيراد', false);
+        if (!ok) return;
+        makeBackup(true);
+        rows = clean;
+        if (newOutfit) { settings.outfitCode = newOutfit; $('globalOutfit').value = newOutfit; }
+        commit('تم استيراد ' + clean.length + ' سجل بنجاح');
+      }
+      $('importJsonBtn').addEventListener('click', () => $('jsonFile').click());
+      $('importJsBtn').addEventListener('click', () => $('jsFile').click());
+      $('jsonFile').addEventListener('change', async function () {
+        const f = this.files && this.files[0];
+        if (!f) return;
+        try {
+          const data = JSON.parse(await f.text());
+          const list = Array.isArray(data) ? data : (data.codes || data.EMS_CODES || data.records);
+          const outfit = data && data.settings && data.settings.outfitCode;
+          await applyImport(list, outfit, f.name);
+        } catch (err) { showToast('فشل الاستيراد: ' + err.message); }
+        this.value = '';
       });
-    });
+      $('jsFile').addEventListener('change', async function () {
+        const f = this.files && this.files[0];
+        if (!f) return;
+        try {
+          const text = await f.text();
+          const list = extractEMSArray(text);
+          await applyImport(list, extractOutfit(text), f.name);
+        } catch (err) { showToast('فشل الاستيراد: ' + err.message); }
+        this.value = '';
+      });
+      $('exportJsonBtn').addEventListener('click', () => { downloadFile('ems-codes.json', jsonPayload(), 'application/json;charset=utf-8'); showToast('تم تنزيل JSON'); });
+      $('copyJsonBtn').addEventListener('click', () => copyText(jsonPayload(), 'تم نسخ JSON'));
+      $('exportJsBtn').addEventListener('click', () => { downloadFile('data.js', jsPayload(), 'text/javascript;charset=utf-8'); showToast('تم تنزيل data.js'); });
+      $('copyJsBtn').addEventListener('click', () => copyText(jsPayload(), 'تم نسخ data.js'));
+      $('exportJsQuick').addEventListener('click', () => { downloadFile('data.js', jsPayload(), 'text/javascript;charset=utf-8'); showToast('تم تنزيل data.js'); });
+      $('copyJsQuick').addEventListener('click', () => copyText(jsPayload(), 'تم نسخ data.js'));
+
+      $('resetBtn').addEventListener('click', async () => {
+        const ok = await askConfirm('استرجاع البيانات الافتراضية',
+          'سيتم استبدال التعديلات المحفوظة على هذا المتصفح ببيانات <code>data.js</code> الأصلية.<br>تُنشأ نسخة احتياطية قبل الاسترجاع.',
+          'استرجاع الافتراضي', true);
+        if (!ok) return;
+        makeBackup(true);
+        rows = (EMSStore.reset() || []).map(normalizeRow);
+        settings = EMSStore.resetSettings ? EMSStore.resetSettings() : { outfitCode: (EMS_SETTINGS && EMS_SETTINGS.outfitCode) || 'EMS-001' };
+        $('globalOutfit').value = settings.outfitCode || '';
+        commit('تم استرجاع البيانات الافتراضية');
+      });
+    })();
   </script>
 </body>
 </html>
