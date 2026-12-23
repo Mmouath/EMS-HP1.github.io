@@ -61,6 +61,8 @@
 
   function backfillRank(record, defaults) {
     const r = normalizeRecord(record);
+    // الخانات الفارغة لا ترث رتبة مسعف آخر عند تغيّر رقم الكود بعد إعادة الترتيب
+    if (!r.name && !r.discordId) return r;
     if (String(r.rank || '').trim() !== '') return r;
     const byCode = defaults.find(d => d.code && r.code && d.code.trim().toLowerCase() === r.code.trim().toLowerCase());
     if (byCode && byCode.rank) { r.rank = byCode.rank; return r; }

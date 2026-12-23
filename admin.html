@@ -106,12 +106,34 @@
     .cell-name { font-weight:800; color:#f7f3ea; }
     .cell-discord { direction:ltr; text-align:right; font-family:ui-monospace, "SF Mono", Consolas, monospace; font-size:0.82rem; color:#c7beab; word-break:break-word; }
     .rank-pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:700; color:#e9d49a; background:rgba(212,175,55,0.09); border:1px solid rgba(212,175,55,0.18); white-space:nowrap; }
+    .admin-tag { display:inline-block; margin-inline-start:6px; padding:3px 8px; border-radius:7px; font-size:0.72rem; font-weight:900; color:#1a1406; background:linear-gradient(135deg,#f6df93,#d4af37); white-space:nowrap; }
+    tbody tr.reserved-row td { background:rgba(212,175,55,0.06); }
+    tbody tr.reserved-row:hover td { background:rgba(212,175,55,0.10); }
     .muted { color:#8f8879; }
     .row-actions { white-space:nowrap; text-align:left; }
     .icon-btn { width:34px; height:34px; margin-inline-start:4px; border-radius:9px; border:1px solid rgba(212,175,55,0.22); background:rgba(212,175,55,0.06); color:#e8cc6a; cursor:pointer; font-size:0.9rem; display:inline-grid; place-items:center; transition:all .15s; }
     .icon-btn:hover { background:rgba(212,175,55,0.16); border-color:rgba(212,175,55,0.5); }
     .icon-btn.del { border-color:rgba(217,106,106,0.28); background:rgba(217,106,106,0.06); color:#f0b4b4; }
     .icon-btn.del:hover { background:rgba(217,106,106,0.15); border-color:rgba(217,106,106,0.5); }
+    .icon-btn.move { width:28px; height:28px; font-size:0.78rem; margin-inline-start:2px; }
+    .icon-btn[disabled] { opacity:0.3; cursor:not-allowed; }
+    .thead-sort { cursor:pointer; user-select:none; transition:color .15s; }
+    .thead-sort:hover { color:#ffe6a0; }
+    .sort-arrow { font-size:0.72rem; color:#f3d77a; margin-inline-start:4px; }
+    .rank-strip-wrap { padding:0 24px 14px; }
+    .rank-strip-head { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:0.80rem; color:#cabfa6; font-weight:800; margin-bottom:8px; }
+    .rank-strip-head small { color:#8f8879; font-weight:600; }
+    .link-btn { border:none; background:none; color:#e6c66b; font-family:inherit; font-size:0.78rem; font-weight:800; cursor:pointer; padding:2px 4px; }
+    .link-btn:hover { text-decoration:underline; }
+    .rank-strip { display:flex; flex-wrap:wrap; gap:8px; }
+    .rank-chip { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:10px; border:1px solid rgba(212,175,55,0.18); background:rgba(0,0,0,0.20); color:#e5d9bb; font-family:inherit; font-size:0.80rem; font-weight:700; cursor:pointer; transition:all .15s; }
+    .rank-chip:hover { border-color:rgba(212,175,55,0.45); background:rgba(212,175,55,0.10); }
+    .rank-chip.active { border-color:rgba(243,215,122,0.7); background:rgba(212,175,55,0.20); color:#ffe9a8; }
+    .rank-chip .bar { position:absolute; inset:auto 0 0 0; height:2px; background:linear-gradient(90deg, rgba(212,175,55,0.25), #f3d77a); }
+    .rank-chip .n { font-weight:900; color:#f2d47d; }
+    tbody tr.draggable { cursor:grab; }
+    tbody tr.dragging { opacity:0.45; }
+    tbody tr.drop-target td { background:rgba(212,175,55,0.16) !important; box-shadow:inset 0 2px 0 #f3d77a; }
     .empty { padding:44px 20px; text-align:center; color:#b8b1a3; }
     .save-bar { padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; border-top:1px solid rgba(212,175,55,0.14); background:rgba(0,0,0,0.12); }
     .save-bar .left { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
@@ -148,6 +170,11 @@
     .backup-item .detail { color:#9f9278; font-size:0.78rem; }
     .info-box { padding:14px 16px; border-radius:12px; background:rgba(212,175,55,0.06); border:1px solid rgba(212,175,55,0.18); color:#c9bea4; font-size:0.84rem; line-height:1.85; }
     .info-box code { color:#f2d77e; }
+    .order-guide { margin:0 24px 18px; padding:12px 16px; border-radius:12px; border:1px solid rgba(212,175,55,0.16); background:rgba(0,0,0,0.14); color:#c9bea4; font-size:0.84rem; }
+    .order-guide summary { cursor:pointer; font-weight:800; color:#e6c66b; }
+    .guide-exception { margin:12px 0 4px; padding:10px 12px; border-radius:9px; background:rgba(212,175,55,0.09); border:1px solid rgba(212,175,55,0.24); color:#f0dca6; line-height:1.8; }
+    .order-guide ul { margin:10px 0 2px; padding-inline-start:22px; line-height:1.95; }
+    .order-guide b { color:#f3d77a; }
 
     /* ---------- النوافذ المنبثقة ---------- */
     .modal-backdrop { position:fixed; inset:0; z-index:900; background:rgba(0,0,0,0.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:grid; place-items:center; padding:18px; }
@@ -267,7 +294,7 @@
           <div class="panel-head">
             <div>
               <h1>لوحة أكواد المسعفين</h1>
-              <p>إدارة الأسماء، Discord ID، الرتب، والأكواد مع ترتيب تلقائي لا يستبدل أي مسعف.</p>
+              <p>إدارة الأسماء، Discord ID، الرتب، والأكواد مع ترتيب تلقائي لا يستبدل أي مسعف، وترقيم متتالي فوري بعد الحذف. الأكواد 1–10 محجوزة للمسؤولين وثابتة، ويبدأ الترتيب من بعد رقم 10.</p>
             </div>
             <div class="meta"><span id="count">0</span> سجل</div>
           </div>
@@ -282,20 +309,37 @@
           <div class="toolbar">
             <input id="filter" class="search" type="text" placeholder="بحث فوري بالاسم، الكود، أو Discord ID..." />
             <select id="rankFilter" class="select" aria-label="تصفية حسب الرتبة"><option value="">كل الرتب</option></select>
+            <select id="sortKey" class="select" aria-label="ترتيب الجدول حسب">
+              <option value="code">الترتيب: الكود</option>
+              <option value="name">الترتيب: الاسم</option>
+              <option value="rank">الترتيب: الرتبة</option>
+              <option value="discord">الترتيب: Discord ID</option>
+              <option value="relevance">الترتيب: تطابق البحث</option>
+            </select>
+            <button id="sortDirBtn" class="btn btn-sm" type="button" title="تبديل اتجاه الترتيب">↑ تصاعدي</button>
+            <button id="sortResetBtn" class="btn btn-sm" type="button" title="العودة للترتيب الافتراضي حسب الكود">↺ افتراضي</button>
             <span class="spacer"></span>
-            <span class="sort-note">مرتّب تصاعديًا حسب الكود</span>
+            <button id="renumberBtn" class="btn" type="button">⟳ ترتيب تلقائي للأكواد</button>
             <button id="addBtn" class="btn btn-primary" type="button">＋ إضافة مسعف</button>
+          </div>
+
+          <div class="rank-strip-wrap">
+            <div class="rank-strip-head">
+              <span>توزيع الرتب <small>(اضغط للتصفية)</small></span>
+              <button id="rankStripOrderBtn" class="link-btn" type="button">ترتيب: حسب الرتبة ⇅</button>
+            </div>
+            <div id="rankStrip" class="rank-strip"></div>
           </div>
 
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th style="width:150px;">الكود</th>
-                  <th>الاسم</th>
-                  <th>Discord ID</th>
-                  <th style="width:160px;">الرتبة</th>
-                  <th style="width:130px; text-align:left;">إجراءات</th>
+                  <th class="thead-sort" data-sort="code" style="width:150px;">الكود <span class="sort-arrow"></span></th>
+                  <th class="thead-sort" data-sort="name">الاسم <span class="sort-arrow"></span></th>
+                  <th class="thead-sort" data-sort="discord">Discord ID <span class="sort-arrow"></span></th>
+                  <th class="thead-sort" data-sort="rank" style="width:160px;">الرتبة <span class="sort-arrow"></span></th>
+                  <th style="width:190px; text-align:left;">إجراءات</th>
                 </tr>
               </thead>
               <tbody id="tbody"></tbody>
@@ -304,11 +348,35 @@
 
           <div class="save-bar">
             <div class="left">
+              <button id="groupEmptyBtn" class="btn btn-sm" type="button">⇣ تجميع الخانات الفارغة بالأخير</button>
               <button id="exportJsQuick" class="btn btn-sm" type="button">تصدير data.js</button>
               <button id="copyJsQuick" class="btn btn-sm" type="button">نسخ data.js</button>
             </div>
             <div id="status" class="status"></div>
           </div>
+
+          <details class="order-guide">
+            <summary>ميزات الترتيب التلقائي في هذه اللوحة (16 ميزة) + استثناء المسؤولين — اضغط للعرض</summary>
+            <p class="guide-exception">★ <b>استثناء نظام الهلال الأحمر:</b> الأكواد <b>1 – 10</b> محجوزة للمسؤولين وتبقى <b>ثابتة</b> (لا تُحذف ولا تُحرَّك ولا يُعاد ترقيمها)؛ كل عمليات الترتيب والترقيم تبدأ <b>من بعد رقم 10 (11 ← N)</b>. تعديل بيانات مسؤول يحدّث الاسم وDiscord ID والرتبة فقط دون تغيير كوده.</p>
+            <ul>
+              <li><b>ترقيم متتالي بعد الحذف:</b> يحذف الكود (بعد 10) ويزيح ما بعده لتصبح الأرقام 11 ← N دون فقدان أي مسعف.</li>
+              <li><b>ترقيم متتالي بعد الإضافة/التعديل:</b> حتى لو أدخلت رقمًا بعيدًا أو كودًا مستخدمًا أو رقمًا في 1–10، يُدرج بعد 10 دون فجوات أو تكرارات.</li>
+              <li><b>زر «ترتيب تلقائي للأكواد»:</b> يصلح أي فجوة أو تكرار أو تخليط <b>بعد رقم 10 فقط</b> بنقرة واحدة.</li>
+              <li><b>ترتيب حسب الكود:</b> تصاعديًا أو تنازليًا بالنقر على عنوان «الكود» أو من قائمة الترتيب.</li>
+              <li><b>ترتيب حسب الاسم:</b> أبجديًا عربيًا تصاعديًا أو تنازليًا مع إبقاء الخانات الفارغة بالأخير.</li>
+              <li><b>ترتيب حسب الرتبة:</b> وفق التسلسل المعتمد للرتب الـ11، تصاعديًا أو تنازليًا.</li>
+              <li><b>ترتيب حسب Discord ID:</b> تصاعديًا أو تنازليًا.</li>
+              <li><b>ترتيب نتائج البحث بالأهمية:</b> التطابق التام أولًا ثم الجزئي ثم المتسامح مع الأخطاء.</li>
+              <li><b>تحريك بالأسهم ▲▼:</b> نقل أي مسعف (بعد 10) لأعلى أو لأسفل مع إعادة الترقيم تلقائيًا.</li>
+              <li><b>السحب والإفلات:</b> اسحب أي مسعف (بعد 10) إلى موضع آخر ليُعاد ترتيب الأكواد تلقائيًا.</li>
+              <li><b>تجميع الخانات الفارغة بالأخير:</b> المسؤولون 1–10 ثابتون، ثم المسعفون 11 ← عددهم، ثم الخانات الفارغة.</li>
+              <li><b>حذف الخانات الفارغة وترقيم متتالي:</b> يحذف الخانات الفارغة بعد 10 فقط ويُبقي 1–10 كما هي.</li>
+              <li><b>توزيع الرتب المُرتّب:</b> بالتسلسل الرسمي أو حسب العدد، والنقر على أي رتبة يصفّي الجدول.</li>
+              <li><b>قوائم الرتب المُرتّبة:</b> في التصفية والنموذج مع عرض عدد المسعفين لكل رتبة.</li>
+              <li><b>حفظ تفضيل الترتيب:</b> يبقى الترتيب الذي اخترته محفوظًا، مع زر «افتراضي» للعودة للكود تصاعديًا.</li>
+              <li><b>ترتيب عند الاستيراد + نسخ احتياطي:</b> الاستيراد يرقّم الأكواد بعد 10 تلقائيًا، وكل عملية ترتيب تُنشئ نسخة احتياطية قبل التنفيذ.</li>
+            </ul>
+          </details>
         </section>
 
         <!-- إضافة / تعديل مسعف -->
@@ -316,7 +384,7 @@
           <div class="panel-head">
             <div>
               <h1 id="formHeading">إضافة مسعف جديد</h1>
-              <p>عند إدخال كود مستخدم مسبقًا، يُزاح السجل التالي تلقائيًا خانة واحدة دون استبدال أي شخص.</p>
+              <p>عند إدخال كود مستخدم مسبقًا (بعد رقم 10)، يُزاح السجل التالي تلقائيًا خانة واحدة دون استبدال أي شخص. الأكواد 1–10 محجوزة للمسؤولين وتبقى ثابتة.</p>
             </div>
             <div class="meta">ترتيب تلقائي</div>
           </div>
@@ -387,6 +455,7 @@
             <div class="acts" style="display:flex; gap:10px; flex-wrap:wrap;">
               <button id="makeBackupBtn" class="btn btn-sm" type="button">＋ إنشاء نسخة احتياطية</button>
               <button id="restoreBtn" class="btn btn-sm" type="button">↺ استعادة آخر نسخة</button>
+              <button id="compactBtn" class="btn btn-sm" type="button">⇢ حذف الخانات الفارغة وترقيم متتالي</button>
               <button id="resetBtn" class="btn btn-danger btn-sm" type="button">استرجاع الافتراضي من data.js</button>
             </div>
             <div id="backupList" class="backup-list"></div>
@@ -432,24 +501,30 @@
   <input id="jsonFile" type="file" accept=".json,application/json" hidden />
   <input id="jsFile" type="file" accept=".js,text/javascript,text/plain" hidden />
 
-  <script src="data.js?v=12"></script>
-  <script src="store.js?v=12"></script>
+  <script src="data.js?v=14"></script>
+  <script src="store.js?v=14"></script>
   <script>
     (function () {
       'use strict';
 
       const ADMIN_SECRET = 'emshp1adminn';
       const BACKUP_KEY = 'hp1_ems_backups_v1';
+      const SORT_KEY = 'hp1_ems_sort_v1';
+      const RESERVED_MAX = 10; // أكواد المسؤولين (1 - 10) محجوزة وثابتة لا تدخل في الترتيب
       const STANDARD_RANKS = [
         'مساعد صحي', 'فني', 'أخصائي', 'أخصائي أول', 'أخصائي استشاري',
         'صيدلي', 'صيدلي أول', 'صيدلي استشاري', 'طبيب', 'طبيب نائب', 'طبيب استشاري'
       ];
+      const SORT_KEYS = ['code', 'name', 'rank', 'discord', 'relevance'];
 
       let rows = [];
       let settings = { outfitCode: 'EMS-001' };
       let editingIndex = -1;
       let activeView = 'dashboard';
       let modalResolve = null;
+      let sortState = { key: 'code', dir: 'asc' };
+      let rankStripOrder = 'rank'; // 'rank' | 'count'
+      let dragFrom = -1;
 
       const $ = id => document.getElementById(id);
       const gate = $('gate');
@@ -479,6 +554,29 @@
       function nowLabel() {
         const d = new Date();
         return d.toLocaleString('ar-SA', { hour12: false });
+      }
+      function rankOrder(rank) {
+        const i = STANDARD_RANKS.indexOf(String(rank || '').trim());
+        return i < 0 ? 999 : i;
+      }
+      function loadSort() {
+        try {
+          const s = JSON.parse(localStorage.getItem(SORT_KEY) || 'null');
+          if (s && SORT_KEYS.includes(s.key) && (s.dir === 'asc' || s.dir === 'desc')) sortState = { key: s.key, dir: s.dir };
+        } catch (e) {}
+        syncSortControls();
+      }
+      function saveSort() {
+        try { localStorage.setItem(SORT_KEY, JSON.stringify(sortState)); } catch (e) {}
+        syncSortControls();
+        renderTable();
+      }
+      function syncSortControls() {
+        $('sortKey').value = sortState.key;
+        $('sortDirBtn').textContent = sortState.dir === 'asc' ? '↑ تصاعدي' : '↓ تنازلي';
+        document.querySelectorAll('.thead-sort').forEach(th => {
+          th.querySelector('.sort-arrow').textContent = th.dataset.sort === sortState.key ? (sortState.dir === 'asc' ? '▲' : '▼') : '';
+        });
       }
 
       /* ---------- نافذة تأكيد منسّقة ---------- */
@@ -521,6 +619,7 @@
         logoutBtn.style.display = 'none';
       }
       (function initAuth() {
+        loadSort();
         const params = new URLSearchParams(window.location.search);
         const key = params.get('key') || '';
         if (key && key.toLowerCase() === ADMIN_SECRET.toLowerCase()) {
@@ -555,9 +654,10 @@
         settings = EMSStore.loadSettings ? EMSStore.loadSettings() : { outfitCode: (EMS_SETTINGS && EMS_SETTINGS.outfitCode) || 'EMS-001' };
         $('globalOutfit').value = settings.outfitCode || '';
         sortRows();
-        renderRankFilter();
         renderAll();
-        setStatus('البيانات محمّلة · الحفظ تلقائي', 'ok');
+        const gaps = renumberRows(rows.map(r => Object.assign({}, r))).changes.length;
+        if (gaps) setStatus('البيانات محمّلة · يوجد ' + gaps + ' كود غير متتالٍ، اضغط «ترتيب تلقائي للأكواد» لتصحيحه', '');
+        else setStatus('البيانات محمّلة · الأكواد 1–10 للمسؤولين ثابتة · البقية متتالية · الحفظ تلقائي', 'ok');
       }
       function commit(message) {
         rows = rows.map(normalizeRow);
@@ -584,9 +684,10 @@
         const n = (pad && pad > 1) ? String(num).padStart(pad, '0') : String(num);
         return part.prefix ? (part.prefix + part.sep + n) : n;
       }
-      function dominantPart() {
+      function dominantPart(list) {
+        const source = list || rows;
         const counts = {};
-        rows.forEach(r => {
+        source.forEach(r => {
           const p = parseCode(r.code);
           if (p.num == null || !p.prefix) return;
           counts[p.key] = (counts[p.key] || 0) + 1;
@@ -594,7 +695,7 @@
         let best = null, bestN = -1;
         Object.keys(counts).forEach(k => { if (counts[k] > bestN) { bestN = counts[k]; best = k; } });
         if (best) {
-          const first = rows.find(r => parseCode(r.code).key === best);
+          const first = source.find(r => parseCode(r.code).key === best);
           return parseCode(first.code);
         }
         return { prefix: 'هــلال', sep: ' - ', num: null, pad: 0, key: 'هــلال| - ' };
@@ -619,6 +720,78 @@
         });
       }
 
+      /* ---------- ترقيم متتالي تلقائي مع استثناء المسؤولين (1–10) ---------- */
+      // الأكواد 1 - 10 في سلسلة الهلال محجوزة للمسؤولين وتبقى ثابتة،
+      // وكل الترتيب/الترقيم يبدأ من بعد رقم 10 (11، 12، 13، ...).
+      function isReservedPrefix(key) {
+        const prefix = String(key || '').split('|')[0].replace(/[\u0640\s]/g, '').replace(/[أإآ]/g, 'ا');
+        return prefix === 'هلال';
+      }
+      function isReservedRow(r, domKey) {
+        const p = parseCode(r && r.code);
+        return !!domKey && isReservedPrefix(domKey) && p.key === domKey && p.num != null && p.num >= 1 && p.num <= RESERVED_MAX;
+      }
+      function maxCodeNum(list) {
+        return (list || []).reduce((m, r) => Math.max(m, parseCode(r.code).num || 0), 0);
+      }
+      function renumberRows(list, keepOrder) {
+        const work = (list || rows).slice();
+        work.forEach(r => Object.assign(r, normalizeRow(r)));
+        const dom = dominantPart(work);
+        const groups = new Map();
+        work.forEach((r, idx) => {
+          const p = parseCode(r.code);
+          const key = (p.num == null && !p.prefix) ? dom.key : p.key;
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push({ r: r, p: p, idx: idx });
+        });
+        const keys = Array.from(groups.keys()).sort((a, b) => {
+          if (a === dom.key) return -1;
+          if (b === dom.key) return 1;
+          return groups.get(b).length - groups.get(a).length || a.localeCompare(b, 'ar');
+        });
+        const changes = [];
+        const out = [];
+        keys.forEach(key => {
+          const entries = groups.get(key);
+          const sample = entries.find(e => e.p.num != null && e.p.prefix) || entries[0];
+          const part = sample.p.num != null ? sample.p : dom;
+          // لا نضيف أصفارًا إلا إذا كانت الأكواد الأصلية مصفوفة بالفعل (مثل 01، 02)
+          const zeroPadded = entries.some(e => e.p.num != null && e.p.pad > String(e.p.num).length);
+          const pad = zeroPadded ? entries.reduce((m, e) => Math.max(m, e.p.num != null ? e.p.pad : 0), 0) : 0;
+          const reservedGroup = key === dom.key && isReservedPrefix(key);
+          let frozen = [];
+          let movable = entries;
+          if (reservedGroup) {
+            const seen = new Set();
+            const rest = [];
+            entries.forEach(e => {
+              if (e.p.num != null && e.p.num >= 1 && e.p.num <= RESERVED_MAX && !seen.has(e.p.num)) {
+                seen.add(e.p.num);
+                frozen.push(e);
+              } else rest.push(e);
+            });
+            movable = rest;
+          }
+          movable.sort((a, b) => keepOrder
+            ? a.idx - b.idx
+            : ((a.p.num == null ? Infinity : a.p.num) - (b.p.num == null ? Infinity : b.p.num)) || a.idx - b.idx
+          );
+          const start = reservedGroup ? RESERVED_MAX : 0;
+          movable.forEach((e, i) => {
+            const next = formatCode(part, start + i + 1, pad);
+            if (e.r.code !== next) {
+              changes.push({ name: e.r.name, from: e.r.code, to: next });
+              e.r.code = next;
+            }
+          });
+          frozen.sort((a, b) => a.p.num - b.p.num);
+          frozen.forEach(e => out.push(e.r));
+          movable.forEach(e => out.push(e.r));
+        });
+        return { rows: out, changes: changes };
+      }
+
       /* ---------- إحصائيات وجدول ---------- */
       function renderStats() {
         const medics = rows.filter(r => r.name);
@@ -632,36 +805,102 @@
         $('statEmpty').textContent = String(emptyCodes.length);
         $('statRanks').textContent = String(ranks.size);
       }
+      function rankCounts() {
+        const m = new Map();
+        rows.forEach(r => { if (r.rank && r.name) m.set(r.rank, (m.get(r.rank) || 0) + 1); });
+        return m;
+      }
       function allRanks() {
         const set = new Set(STANDARD_RANKS);
         rows.forEach(r => { if (r.rank) set.add(r.rank); });
-        return Array.from(set);
+        return Array.from(set).sort((a, b) => rankOrder(a) - rankOrder(b) || a.localeCompare(b, 'ar'));
       }
       function renderRankFilter() {
+        const counts = rankCounts();
         const sel = $('rankFilter');
         const prev = sel.value;
-        sel.innerHTML = '<option value="">كل الرتب</option>' + allRanks().map(r => '<option value="' + escapeHtml(r) + '">' + escapeHtml(r) + '</option>').join('');
+        sel.innerHTML = '<option value="">كل الرتب (' + rows.filter(r => r.name).length + ')</option>' +
+          allRanks().map(r => {
+            const n = counts.get(r) || 0;
+            return '<option value="' + escapeHtml(r) + '">' + escapeHtml(r) + (n ? ' (' + n + ')' : '') + '</option>';
+          }).join('');
         sel.value = prev;
         const rankSel = $('fRank');
         const rprev = rankSel.value;
-        rankSel.innerHTML = '<option value="">بدون رتبة</option>' + allRanks().map(r => '<option value="' + escapeHtml(r) + '">' + escapeHtml(r) + '</option>').join('');
+        rankSel.innerHTML = '<option value="">بدون رتبة</option>' +
+          allRanks().filter(r => (counts.get(r) || 0) > 0 || STANDARD_RANKS.includes(r))
+            .map(r => '<option value="' + escapeHtml(r) + '">' + escapeHtml(r) + '</option>').join('');
         rankSel.value = rprev;
+      }
+      function renderRankStrip() {
+        const counts = rankCounts();
+        const list = Array.from(counts.entries());
+        if (rankStripOrder === 'count') list.sort((a, b) => b[1] - a[1] || rankOrder(a[0]) - rankOrder(b[0]));
+        else list.sort((a, b) => rankOrder(a[0]) - rankOrder(b[0]) || b[1] - a[1]);
+        const max = list.reduce((m, x) => Math.max(m, x[1]), 1);
+        const active = $('rankFilter').value;
+        $('rankStrip').innerHTML = list.length
+          ? list.map(([rank, n]) =>
+              '<button class="rank-chip' + (active === rank ? ' active' : '') + '" data-rank="' + escapeHtml(rank) + '" type="button">' +
+                '<span>' + escapeHtml(rank) + '</span><span class="n">' + n + '</span>' +
+                '<span class="bar" style="width:' + Math.round(n / max * 100) + '%;"></span>' +
+              '</button>').join('')
+          : '<span class="muted" style="font-size:0.82rem;">لا توجد رتب مسجّلة بعد.</span>';
+      }
+      function matchScore(r, q) {
+        if (!q) return 0;
+        const ql = q.toLowerCase();
+        let s = 0;
+        if ((r.code || '').toLowerCase() === ql) s = 1000;
+        else if ((r.code || '').toLowerCase().includes(ql)) s = 800;
+        if ((r.name || '').toLowerCase() === ql) s = Math.max(s, 950);
+        else if ((r.name || '').toLowerCase().startsWith(ql)) s = Math.max(s, 700);
+        else if ((r.name || '').toLowerCase().includes(ql)) s = Math.max(s, 500);
+        if ((r.discordId || '').toLowerCase().includes(ql)) s = Math.max(s, 400);
+        if ((r.rank || '').toLowerCase().includes(ql)) s = Math.max(s, 300);
+        if (s) return s;
+        return window.EMSMatch ? window.EMSMatch.score(q, r) : 0;
       }
       function matchesQuery(r, q) {
         if (!q) return true;
-        const ql = q.toLowerCase();
-        if ((r.name || '').toLowerCase().includes(ql) ||
-            (r.code || '').toLowerCase().includes(ql) ||
-            (r.discordId || '').toLowerCase().includes(ql) ||
-            (r.rank || '').toLowerCase().includes(ql)) return true;
-        return !!(window.EMSMatch && window.EMSMatch.score(q, r) >= 60);
+        return matchScore(r, q) >= 60;
+      }
+      function sortDisplayList(list, query) {
+        const dom = dominantPart();
+        const dir = sortState.dir === 'desc' ? -1 : 1;
+        const cmpCode = (a, b) => {
+          const x = codeOrder(a.r), y = codeOrder(b.r);
+          if (x.key !== y.key) {
+            if (x.key === dom.key) return -1;
+            if (y.key === dom.key) return 1;
+            return x.key.localeCompare(y.key, 'ar');
+          }
+          return x.num - y.num || a.r.name.localeCompare(b.r.name, 'ar');
+        };
+        const cmpBase = (a, b) => {
+          let k = sortState.key;
+          if (k === 'relevance' && query) return (matchScore(b.r, query) - matchScore(a.r, query)) || cmpCode(a, b);
+          if (k === 'relevance' || k === 'code') return cmpCode(a, b);
+          if (k === 'name') return (a.r.name || '').localeCompare(b.r.name || '', 'ar') || cmpCode(a, b);
+          if (k === 'rank') return (rankOrder(a.r.rank) - rankOrder(b.r.rank)) || cmpCode(a, b);
+          if (k === 'discord') return (a.r.discordId || '').localeCompare(b.r.discordId || '', 'ar', { numeric: true }) || cmpCode(a, b);
+          return cmpCode(a, b);
+        };
+        return list.sort((a, b) => {
+          // الخانات الفارغة تبقى في نهاية العرض عند الترتيب حسب الاسم/الرتبة/Discord/التطابق
+          const aBlank = !a.r.name, bBlank = !b.r.name;
+          if (sortState.key !== 'code' && aBlank !== bBlank) return aBlank ? 1 : -1;
+          return cmpBase(a, b) * dir;
+        });
       }
       function renderTable() {
         const q = $('filter').value.trim();
         const rank = $('rankFilter').value;
-        const list = rows.map((r, i) => ({ r, i })).filter(x =>
+        const list = sortDisplayList(rows.map((r, i) => ({ r, i })).filter(x =>
           (!rank || x.r.rank === rank) && matchesQuery(x.r, q)
-        );
+        ), q);
+        const domKey = dominantPart().key;
+        const medicPositions = rows.map((r, i) => (r.name && !isReservedRow(r, domKey)) ? i : -1).filter(i => i >= 0);
         const tbody = $('tbody');
         if (!list.length) {
           tbody.innerHTML = '<tr><td colspan="5" class="empty">لا توجد سجلات مطابقة.</td></tr>';
@@ -669,26 +908,51 @@
         }
         tbody.innerHTML = list.map(x => {
           const r = x.r, i = x.i;
+          const reserved = isReservedRow(r, domKey);
+          const pos = medicPositions.indexOf(i);
+          const canUp = r.name && !reserved && pos > 0;
+          const canDown = r.name && !reserved && pos >= 0 && pos < medicPositions.length - 1;
           const copyText = '⛑️ ' + (r.code || 'هــلال - 00') + ' | ' + (r.rank || '') + ' | هــيــئــة الــهــلال الأحــمــر الــســعــودي ⛑️';
-          return '<tr class="' + (r.name ? '' : 'is-empty-row') + '">' +
-            '<td>' + (r.code ? '<span class="code-chip">' + escapeHtml(r.code) + '</span>' : '<span class="muted">—</span>') + '</td>' +
+          return '<tr class="' + (reserved ? 'reserved-row' : r.name ? 'draggable' : 'is-empty-row') + '"' + (r.name && !reserved ? ' data-row="' + i + '" draggable="true"' : '') + '>' +
+            '<td>' + (r.code ? '<span class="code-chip">' + escapeHtml(r.code) + '</span>' + (reserved && r.name ? '<span class="admin-tag">مسؤول</span>' : reserved ? '<span class="admin-tag" style="opacity:.55;">محجوز</span>' : '') : '<span class="muted">—</span>') + '</td>' +
             '<td class="cell-name">' + (r.name ? escapeHtml(r.name) : '<span class="muted">خانة فارغة</span>') + '</td>' +
             '<td class="cell-discord">' + (r.discordId ? escapeHtml(r.discordId) : '<span class="muted">—</span>') + '</td>' +
             '<td>' + (r.rank ? '<span class="rank-pill">' + escapeHtml(r.rank) + '</span>' : '<span class="muted">—</span>') + '</td>' +
             '<td class="row-actions">' +
-              '<button class="icon-btn" data-edit="' + i + '" title="تعديل" type="button">✎</button>' +
+              '<button class="icon-btn move" data-up="' + i + '" title="تحريك لأعلى وترقيم تلقائي" type="button"' + (canUp ? '' : ' disabled') + '>▲</button>' +
+              '<button class="icon-btn move" data-down="' + i + '" title="تحريك لأسفل وترقيم تلقائي" type="button"' + (canDown ? '' : ' disabled') + '>▼</button>' +
+              '<button class="icon-btn" data-edit="' + i + '" title="' + (reserved ? 'تعديل بيانات المسؤول (الكود ثابت)' : 'تعديل') + '" type="button">✎</button>' +
               '<button class="icon-btn" data-copy="' + escapeHtml(copyText) + '" title="نسخ نص الكود" type="button">⧉</button>' +
-              '<button class="icon-btn del" data-del="' + i + '" title="حذف" type="button">✕</button>' +
+              '<button class="icon-btn del" data-del="' + i + '" title="' + (reserved ? 'الأكواد 1–10 محجوزة للمسؤولين' : 'حذف') + '" type="button"' + (reserved ? ' disabled' : '') + '>✕</button>' +
             '</td></tr>';
         }).join('');
       }
-      function renderAll() { renderStats(); renderTable(); renderBackups(); }
+      function renderAll() { renderStats(); renderRankFilter(); renderTable(); renderRankStrip(); renderBackups(); }
 
       /* ---------- الترتيب التلقائي للأكواد (أهم ميزة) ---------- */
       // يحسب خطة الإدراج دون تعديل البيانات، ويعيد:
       // { nextRows, changes, targetCode, conflict, duplicateIndex }
       function planInsert(input, editIndex) {
         const dom = dominantPart();
+        // تعديل بيانات مسؤول (1–10): يُحدَّث الاسم/Discord/الرتبة فقط، والكود يبقى ثابتًا
+        if (editIndex >= 0 && isReservedRow(rows[editIndex], dom.key)) {
+          const fixed = Object.assign({}, rows[editIndex], {
+            name: String(input.name || '').trim(),
+            discordId: String(input.discordId || '').trim(),
+            rank: String(input.rank || '').trim(),
+            code: rows[editIndex].code
+          });
+          return {
+            nextRows: rows.map((x, i) => i === editIndex ? fixed : Object.assign({}, x)),
+            changes: [],
+            targetCode: fixed.code,
+            conflict: null,
+            duplicateIndex: -1,
+            duplicateReason: '',
+            shifted: false,
+            reserved: true
+          };
+        }
         let codeStr = String(input.code || '').trim();
         if (/^\d+$/.test(codeStr)) codeStr = formatCode(dom, parseInt(codeStr, 10), 0);
         let target = parseCode(codeStr);
@@ -745,6 +1009,13 @@
           return p.key === key && p.num === n;
         });
 
+        // استثناء المسؤولين: الأكواد 1–10 محجوزة وثابتة، وأي إدراج جديد يبدأ من بعد رقم 10
+        let reservedNote = '';
+        if (key === dom.key && isReservedPrefix(dom.key) && target.num != null && target.num >= 1 && target.num <= RESERVED_MAX) {
+          reservedNote = 'الأكواد 1–10 محجوزة للمسؤولين وتبقى ثابتة؛ سيُدرج المسعف بعد رقم 10.';
+          target = parseCode(formatCode(dom, RESERVED_MAX + 1, target.pad));
+        }
+
         const occupant = occupiedAt(target.num);
         if (occupant) {
           // قاعدة 3 و4 و5: لا استبدال → إزاحة السجلات المتتالية حتى أول خانة فارغة أو إنشاء كود جديد
@@ -790,20 +1061,27 @@
           person.code = formatCode(target, target.num, target.pad);
         }
 
+        // ترقيم متتالي تلقائي: لا تبقى أي فجوة أو تكرار بعد الإدراج/التعديل
+        const normalized = renumberRows(working.map(x => x.r));
+        normalized.changes.forEach(c => {
+          if (c.to) changes.push('ترقيم تلقائي: ' + (c.from || '—') + ' ← ' + c.to);
+        });
         return {
-          nextRows: working.map(x => x.r),
+          nextRows: normalized.rows,
           changes,
           targetCode: person.code,
           conflict,
           duplicateIndex: dupIndex,
           duplicateReason: dupReason,
-          shifted: changes.length > 0
+          shifted: changes.length > 0,
+          reserved: !!reservedNote,
+          reservedNote: reservedNote
         };
       }
-      function nextFreeNumber(part) {
+      function nextFreeNumber(part, from) {
         const used = new Set();
         rows.forEach(r => { const p = parseCode(r.code); if (p.key === part.key && p.num != null) used.add(p.num); });
-        let n = 1;
+        let n = from || 1;
         while (used.has(n)) n++;
         return n;
       }
@@ -815,7 +1093,7 @@
         ['dashboard', 'add', 'data', 'outfit'].forEach(v => { $('view-' + v).style.display = (v === view ? 'block' : 'none'); });
         if (view === 'add') {
           $('prefixHint').textContent = 'البادئة الحالية: ' + (dominantPart().prefix || '—') + ' (يمكنك إدخال أي بادئة أخرى)';
-          $('fCode').placeholder = 'مثال: ' + formatCode(dominantPart(), nextFreeNumber(dominantPart()), 0) + ' أو ' + nextFreeNumber(dominantPart());
+          $('fCode').placeholder = 'مثال: ' + formatCode(dominantPart(), nextFreeNumber(dominantPart(), RESERVED_MAX + 1), 0) + ' أو ' + nextFreeNumber(dominantPart(), RESERVED_MAX + 1);
           updateShiftPreview();
         }
       }
@@ -835,7 +1113,7 @@
           $('submitPerson').textContent = 'إضافة مع الترتيب التلقائي';
           $('fName').value = '';
           $('fDiscord').value = '';
-          $('fCode').value = formatCode(dominantPart(), nextFreeNumber(dominantPart()), 0);
+          $('fCode').value = formatCode(dominantPart(), nextFreeNumber(dominantPart(), RESERVED_MAX + 1), 0);
           $('fRank').value = '';
         }
         switchView('add');
@@ -851,6 +1129,12 @@
         const plan = planInsert(inp, editingIndex);
         let html = '<b>النتيجة المتوقعة:</b> يُدرج «' + escapeHtml(inp.name || rows[editingIndex].name) + '» في الكود <b>' + escapeHtml(plan.targetCode) + '</b>';
         let warn = false;
+        if (plan.reservedNote) {
+          warn = true;
+          html += '<br><b>استثناء المسؤولين:</b> ' + escapeHtml(plan.reservedNote);
+        } else if (plan.reserved) {
+          html += '<br><b>استثناء المسؤولين:</b> الكود محجوز (1–10) وثابت؛ سيُحدَّث الاسم وDiscord ID والرتبة فقط.';
+        }
         if (plan.duplicateIndex >= 0) {
           html += '<br>ملاحظة: يوجد سجل مطابق بالفعل (' + escapeHtml(plan.duplicateReason) + ') — سيتم <b>تحديثه</b> بدل تكراره.';
         }
@@ -883,6 +1167,8 @@
             (plan.changes.length > 15 ? '<li>…و ' + (plan.changes.length - 15) + ' سجلًا إضافيًا</li>' : '') + '</ul>';
         }
         if (plan.duplicateIndex >= 0) body += '<br><br>سيُحدَّث سجل «' + escapeHtml(rows[plan.duplicateIndex].name) + '» دون إنشاء تكرار.';
+        if (plan.reservedNote) body += '<br><br><b>استثناء المسؤولين:</b> ' + escapeHtml(plan.reservedNote);
+        else if (plan.reserved) body += '<br><br><b>استثناء المسؤولين:</b> الكود محجوز وثابت (1–10)؛ سيُحدَّث الاسم وDiscord ID والرتبة فقط.';
         if (plan.conflict) body += '<br><br><b style="color:#f0b4b4;">تعارض في البيانات:</b> ' + escapeHtml(plan.conflict);
         body += '<br><br>تُنشأ نسخة احتياطية تلقائيًا قبل التنفيذ.';
         const ok = await askConfirm(plan.changes.length ? 'تأكيد الإدراج مع الإزاحة' : 'تأكيد الحفظ', body, 'تنفيذ', false);
@@ -895,30 +1181,187 @@
       });
       $('cancelPerson').addEventListener('click', () => switchView('dashboard'));
 
+      /* ---------- الترتيب التفاعلي للجدول ---------- */
+      function changeSort(key, toggleDir) {
+        if (!SORT_KEYS.includes(key)) return;
+        if (sortState.key === key && toggleDir) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+        else { sortState.key = key; sortState.dir = 'asc'; }
+        saveSort();
+      }
+      $('sortKey').addEventListener('change', () => changeSort($('sortKey').value, false));
+      $('sortDirBtn').addEventListener('click', () => { sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc'; saveSort(); });
+      $('sortResetBtn').addEventListener('click', () => { sortState = { key: 'code', dir: 'asc' }; $('filter').value = ''; $('rankFilter').value = ''; saveSort(); renderRankStrip(); setStatus('تمت إعادة الترتيب الافتراضي: الكود تصاعديًا', 'ok'); });
+      document.querySelectorAll('.thead-sort').forEach(th => th.addEventListener('click', () => changeSort(th.dataset.sort, true)));
+      $('rankStripOrderBtn').addEventListener('click', () => {
+        rankStripOrder = rankStripOrder === 'rank' ? 'count' : 'rank';
+        $('rankStripOrderBtn').textContent = rankStripOrder === 'rank' ? 'ترتيب: حسب الرتبة ⇅' : 'ترتيب: حسب العدد ⇅';
+        renderRankStrip();
+      });
+      $('rankStrip').addEventListener('click', e => {
+        const chip = e.target.closest('[data-rank]');
+        if (!chip) return;
+        $('rankFilter').value = ($('rankFilter').value === chip.dataset.rank) ? '' : chip.dataset.rank;
+        renderTable();
+        renderRankStrip();
+      });
+
+      // نقل مسعف إلى موضع مسعف آخر مع الحفاظ على الخانات وترقيم الأكواد تلقائيًا
+      function movePerson(fromIdx, toIdx) {
+        const domKey = dominantPart().key;
+        if (isReservedRow(rows[fromIdx], domKey) || isReservedRow(rows[toIdx], domKey)) return false;
+        const slots = rows.map((r, i) => r.name ? i : -1).filter(i => i >= 0);
+        const fromPos = slots.indexOf(fromIdx), toPos = slots.indexOf(toIdx);
+        if (fromPos < 0 || toPos < 0 || fromPos === toPos) return false;
+        const payloads = slots.map(i => ({ name: rows[i].name, discordId: rows[i].discordId, rank: rows[i].rank }));
+        const moved = payloads.splice(fromPos, 1)[0];
+        payloads.splice(toPos, 0, moved);
+        slots.forEach((rowIdx, k) => Object.assign(rows[rowIdx], payloads[k]));
+        makeBackup(true);
+        const norm = renumberRows(rows);
+        rows = norm.rows;
+        commit('تم نقل «' + moved.name + '» وترقيم الأكواد تلقائيًا');
+        return true;
+      }
+
       /* ---------- تفاعلات الجدول ---------- */
       $('tbody').addEventListener('click', async e => {
         const edit = e.target.closest('[data-edit]');
         const copy = e.target.closest('[data-copy]');
         const del = e.target.closest('[data-del]');
+        const up = e.target.closest('[data-up]');
+        const down = e.target.closest('[data-down]');
         if (edit) { openForm(Number(edit.dataset.edit)); return; }
         if (copy) {
           try { await navigator.clipboard.writeText(copy.dataset.copy); showToast('تم نسخ نص الكود'); }
           catch (err) { showToast('تعذّر النسخ'); }
           return;
         }
+        if (up || down) {
+          const i = Number((up || down).dataset.up != null ? (up || down).dataset.up : (up || down).dataset.down);
+          if (isReservedRow(rows[i], dominantPart().key)) { showToast('الأكواد 1–10 محجوزة للمسؤولين ولا تُحرَّك'); return; }
+          const slots = rows.map((r, idx) => (r.name && !isReservedRow(r, dominantPart().key)) ? idx : -1).filter(idx => idx >= 0);
+          const pos = slots.indexOf(i);
+          const target = up ? slots[pos - 1] : slots[pos + 1];
+          if (target != null) movePerson(i, target);
+          return;
+        }
         if (del) {
           const i = Number(del.dataset.del);
           const r = rows[i];
           if (!r) return;
-          const ok = await askConfirm('حذف السجل', 'هل تريد حذف «' + escapeHtml(r.name || r.code || 'هذا السجل') + '» (' + escapeHtml(r.code || 'بدون كود') + ')؟<br>سيُنشأ نسخة احتياطية قبل الحذف.', 'حذف', true);
+          if (isReservedRow(r, dominantPart().key)) {
+            showToast('الأكواد 1–10 محجوزة للمسؤولين ولا يمكن حذفها');
+            return;
+          }
+          const next = rows.filter((_, idx) => idx !== i);
+          const norm = renumberRows(next.map(x => Object.assign({}, x)));
+          const renum = norm.changes.length;
+          let body = 'هل تريد حذف «' + escapeHtml(r.name || r.code || 'هذا السجل') + '» (' + escapeHtml(r.code || 'بدون كود') + ')؟';
+          if (renum) {
+            body += '<br><br><b>سيُعاد ترقيم ' + renum + ' كود تلقائيًا بعد رقم 10 (الأكواد 1–10 للمسؤولين ثابتة)، لتصبح الأرقام متتالية (11 ← ' + maxCodeNum(norm.rows) + '):</b>' +
+              '<ul class="confirm-list">' +
+              norm.changes.slice(0, 8).map(c => '<li>' + escapeHtml(c.from || '—') + ' ← ' + escapeHtml(c.to) + '</li>').join('') +
+              (renum > 8 ? '<li>…و ' + (renum - 8) + ' كود إضافي</li>' : '') + '</ul>';
+          }
+          body += '<br>تُنشأ نسخة احتياطية قبل الحذف.';
+          const ok = await askConfirm(renum ? 'حذف وإعادة ترتيب تلقائي' : 'حذف السجل', body, renum ? 'حذف وترتيب' : 'حذف', true);
           if (!ok) return;
           makeBackup(true);
-          rows.splice(i, 1);
-          commit('تم حذف السجل');
+          rows = norm.rows;
+          commit(renum ? 'تم الحذف وإعادة ترقيم ' + renum + ' كود تلقائيًا' : 'تم حذف السجل');
         }
       });
-      $('filter').addEventListener('input', renderTable);
-      $('rankFilter').addEventListener('change', renderTable);
+
+      // السحب والإفلات لإعادة ترتيب المسعفين
+      $('tbody').addEventListener('dragstart', e => {
+        const tr = e.target.closest('tr[data-row]');
+        if (!tr) { e.preventDefault(); return; }
+        dragFrom = Number(tr.dataset.row);
+        tr.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        try { e.dataTransfer.setData('text/plain', String(dragFrom)); } catch (err) {}
+      });
+      $('tbody').addEventListener('dragover', e => {
+        const tr = e.target.closest('tr[data-row]');
+        if (!tr || dragFrom < 0) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        $('tbody').querySelectorAll('.drop-target').forEach(x => x.classList.remove('drop-target'));
+        if (Number(tr.dataset.row) !== dragFrom) tr.classList.add('drop-target');
+      });
+      $('tbody').addEventListener('dragleave', e => {
+        const tr = e.target.closest('tr');
+        if (tr && !tr.contains(e.relatedTarget)) tr.classList.remove('drop-target');
+      });
+      $('tbody').addEventListener('drop', e => {
+        const tr = e.target.closest('tr[data-row]');
+        if (!tr || dragFrom < 0) return;
+        e.preventDefault();
+        const to = Number(tr.dataset.row);
+        const from = dragFrom;
+        dragFrom = -1;
+        $('tbody').querySelectorAll('.drop-target, .dragging').forEach(x => x.classList.remove('drop-target', 'dragging'));
+        if (from !== to) movePerson(from, to);
+      });
+      $('tbody').addEventListener('dragend', () => {
+        dragFrom = -1;
+        $('tbody').querySelectorAll('.drop-target, .dragging').forEach(x => x.classList.remove('drop-target', 'dragging'));
+      });
+
+      /* ---------- أوامر الترتيب التلقائي ---------- */
+      $('renumberBtn').addEventListener('click', async () => {
+        const norm = renumberRows(rows.map(x => Object.assign({}, x)));
+        if (!norm.changes.length) { showToast('الأكواد مرتّبة ومتتالية بالفعل'); setStatus('الأكواد 1–10 ثابتة للمسؤولين · البقية متتالية 11 ← ' + maxCodeNum(rows), 'ok'); return; }
+        const ok = await askConfirm('إعادة الترتيب التلقائي للأكواد',
+          'سيتم تصحيح <b>' + norm.changes.length + '</b> كود <b>بعد رقم 10 فقط</b> (الأكواد 1–10 محجوزة للمسؤولين وتبقى ثابتة)، لتصبح الأرقام متتالية (11 ← ' + maxCodeNum(norm.rows) + ') مع الحفاظ على الاسم وDiscord ID والرتبة لكل مسعف.<br>تُنشأ نسخة احتياطية قبل التنفيذ.',
+          'ترتيب تلقائي', false);
+        if (!ok) return;
+        makeBackup(true);
+        rows = norm.rows;
+        commit('تم ترتيب الأكواد وتصحيح ' + norm.changes.length + ' كود');
+      });
+      $('groupEmptyBtn').addEventListener('click', async () => {
+        const domKey = dominantPart().key;
+        const isEmpty = r => !r.name && !r.discordId;
+        const reserved = rows.filter(r => isReservedRow(r, domKey));
+        const movable = rows.filter(r => !isReservedRow(r, domKey));
+        const occupied = movable.filter(r => !isEmpty(r));
+        const empty = movable.filter(isEmpty);
+        if (!empty.length) { showToast('لا توجد خانات فارغة بعد رقم 10 لتجميعها'); return; }
+        const sorted = reserved.concat(occupied, empty).map(x => Object.assign({}, x));
+        const norm = renumberRows(sorted, true);
+        const movableNow = rows.slice(rows.findIndex(r => !isReservedRow(r, domKey)));
+        let seenEmpty = false, alreadyLast = true;
+        movableNow.forEach(r => { if (isEmpty(r)) seenEmpty = true; else if (seenEmpty) alreadyLast = false; });
+        if (alreadyLast && !norm.changes.length) { showToast('الخانات الفارغة في النهاية بالفعل'); return; }
+        const ok = await askConfirm('تجميع الخانات الفارغة في النهاية',
+          'الأكواد 1–10 للمسؤولين تبقى ثابتة، وسيتم نقل <b>' + empty.length + '</b> خانة فارغة <b>بعد رقم 10</b> إلى نهاية القائمة، ثم ترقيم المسعفين 11 ← ' + (RESERVED_MAX + occupied.length) + '.<br>تُنشأ نسخة احتياطية قبل التنفيذ.',
+          'تجميع وترقيم', false);
+        if (!ok) return;
+        makeBackup(true);
+        rows = norm.rows;
+        commit('تم تجميع الخانات الفارغة وترقيم الأكواد بعد رقم 10');
+      });
+      $('compactBtn').addEventListener('click', async () => {
+        const domKey = dominantPart().key;
+        const isEmpty = r => !r.name && !r.discordId;
+        const empty = rows.filter(r => !isReservedRow(r, domKey) && isEmpty(r));
+        if (!empty.length) { showToast('لا توجد خانات فارغة بعد رقم 10 لحذفها'); return; }
+        const kept = rows.filter(r => isReservedRow(r, domKey) || !isEmpty(r)).map(x => Object.assign({}, x));
+        const norm = renumberRows(kept);
+        const medicsAfter10 = kept.filter(r => !isReservedRow(r, domKey) && r.name).length;
+        const ok = await askConfirm('حذف الخانات الفارغة وترقيم متتالي',
+          'الأكواد 1–10 للمسؤولين تبقى ثابتة، وسيتم حذف <b>' + empty.length + '</b> خانة فارغة بعد رقم 10 وترقيم المسعفين إلى 11 ← ' + (RESERVED_MAX + medicsAfter10) + '.<br>تُنشأ نسخة احتياطية قبل التنفيذ.',
+          'حذف وترقيم', true);
+        if (!ok) return;
+        makeBackup(true);
+        rows = norm.rows;
+        commit('تم حذف الخانات الفارغة وترقيم الأكواد (11 ← ' + (RESERVED_MAX + medicsAfter10) + ')');
+        switchView('dashboard');
+      });
+
+      $('filter').addEventListener('input', () => { renderTable(); renderRankStrip(); });
+      $('rankFilter').addEventListener('change', () => { renderTable(); renderRankStrip(); });
       $('addBtn').addEventListener('click', () => openForm(-1));
       document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => {
         const v = b.dataset.view;
@@ -1040,14 +1483,18 @@
       }
       async function applyImport(list, newOutfit, label) {
         const clean = normalizeImport(list);
+        const norm = renumberRows(clean);
+        const fixed = norm.changes.length;
         const ok = await askConfirm('تأكيد الاستيراد',
-          'سيتم استيراد <b>' + clean.length + '</b> سجل من ' + escapeHtml(label) + '، واستبدال البيانات الحالية.<br>تُنشأ نسخة احتياطية تلقائيًا قبل الاستيراد.',
+          'سيتم استيراد <b>' + clean.length + '</b> سجل من ' + escapeHtml(label) + '، واستبدال البيانات الحالية' +
+          (fixed ? '، مع <b>ترقيم تلقائي لـ ' + fixed + ' كود</b> لتصبح الأرقام صحيحة ومتتالية' : '') +
+          '.<br>تُنشأ نسخة احتياطية تلقائيًا قبل الاستيراد.',
           'استيراد', false);
         if (!ok) return;
         makeBackup(true);
-        rows = clean;
+        rows = norm.rows;
         if (newOutfit) { settings.outfitCode = newOutfit; $('globalOutfit').value = newOutfit; }
-        commit('تم استيراد ' + clean.length + ' سجل بنجاح');
+        commit('تم استيراد ' + clean.length + ' سجل' + (fixed ? ' مع الترقيم التلقائي' : '') + ' بنجاح');
       }
       $('importJsonBtn').addEventListener('click', () => $('jsonFile').click());
       $('importJsBtn').addEventListener('click', () => $('jsFile').click());
